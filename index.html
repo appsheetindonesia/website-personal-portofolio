@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robin Ahmad Portfolio</title>
+<meta name="description" content="Robin Ahmad is a creative builder and founder based in Semarang, Indonesia. He turns rough ideas into content, brands and apps, and is building Fluvow and Zafana Digital.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' rx='1.5' fill='%231F4BFF'/%3E%3Cpath fill='%23B6FF3B' d='M2 2h3v1h1v1H5v1h1v1H5V5H3v1H2zM3 3v1h2V3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Geist:wght@400..700&family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+/* Desktop grammar: the hero is the wallpaper, each section is a program,
+   the taskbar is the nav, the close is a dialog. Engine untouched; everything
+   below is page CSS. */
+:root{
+  --sc-canvas:#EEF1F8; --sc-surface:#FFFFFF;
+  --sc-ink:#0B0F2E; --sc-ink-soft:#454D7E;
+  --sc-accent:#B6FF3B; --sc-accent-ink:#0B0F2E;
+  --sc-font-display:"Archivo",system-ui,sans-serif;
+  --sc-font-text:"Geist",system-ui,sans-serif;
+  --sc-shadow-color:232 70% 18%;
+  --blue:#1F4BFF; --navy:#0A1450; --pink:#FF3DA5; --lime:#B6FF3B; --paper:#EEF1F8;
+  --focus:var(--blue);
+  --bar-h:56px;
+  --m:clamp(8px,1.3vw,20px);
+}
+:focus-visible{outline-color:var(--focus)}
+.on-blue{--sc-ink:#F4F6FF;--sc-ink-soft:#CDD5FF;--focus:var(--lime);color:var(--sc-ink)}
+img{height:auto}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.disp{font-family:var(--sc-font-display);font-weight:900;font-stretch:125%;letter-spacing:-.025em;line-height:.86;text-transform:uppercase;margin:0}
+.h2{font-family:var(--sc-font-display);font-weight:800;font-stretch:100%;font-size:var(--sc-t-3xl);line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
+
+/* buttons: one shape for the page */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:12px;border:2px solid var(--sc-ink);background:var(--lime);color:#0B0F2E;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:var(--sc-e2);transition:transform 160ms var(--sc-ease-out),background-color 160ms var(--sc-ease-out)}
+.on-blue .btn{border-color:#0B0F2E}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:#fff}
+
+/* ---------- taskbar: the nav ---------- */
+.task{position:fixed;left:50%;bottom:12px;z-index:60;translate:-50% 0;display:flex;align-items:center;gap:4px;height:var(--bar-h);padding:6px;background:#fff;border:2px solid #0B0F2E;border-radius:16px;box-shadow:var(--sc-e3);max-width:calc(100vw - 16px)}
+.task a{display:inline-flex;align-items:center;gap:8px;height:100%;padding:0 14px;border-radius:10px;color:#0B0F2E;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background-color 160ms var(--sc-ease-out),color 160ms var(--sc-ease-out)}
+.task-start{font-family:var(--sc-font-display);font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.task-start i{width:22px;height:22px;flex:none;background:var(--blue);border-radius:5px;display:grid;place-items:center}
+.task-start i::before{content:"";width:12px;height:12px;background:var(--lime);clip-path:polygon(0 0,75% 0,75% 17%,100% 17%,100% 50%,75% 50%,75% 67%,100% 67%,100% 100%,75% 100%,75% 83%,50% 83%,50% 67%,25% 67%,25% 100%,0 100%)}
+.task-tabs{display:flex;gap:2px;height:100%;overflow-x:auto;scrollbar-width:none}
+.task-tabs::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){.task-tabs a:hover{background:#E4E9F8}}
+.task-tabs a[aria-current="true"]{background:var(--blue);color:#fff}
+.task-cta{background:var(--lime);border:2px solid #0B0F2E}
+/* Netlify adds a fixed badge at the bottom right on free hosting. Where it would cover the taskbar, it sits just above it, still fully visible. */
+@media (max-width:1160px){#nl-badge-frame{bottom:calc(var(--bar-h) + 18px)!important}}
+@media (max-width:760px){
+  :root{--bar-h:52px}
+  .task{left:8px;right:8px;translate:none;max-width:none}
+  .task-start span{display:none}
+  .task a{padding:0 11px;font-size:13px}
+  .task-start{padding:0 6px!important}
+  .task-tabs{flex:1}
+}
+
+/* ---------- act 1: wallpaper, then CREATOR.EXE ---------- */
+.a1{background:var(--paper)}
+.anchor{position:absolute;left:0;top:310vh;width:1px;height:1px}
+.st1{background:var(--paper);
+  --rh:min(76svh,62vw,900px); --rw:calc(var(--rh)*.7835);
+  --rb:calc(var(--bar-h) + 30px);
+  --rt:calc(100svh - var(--rb) - var(--rh));
+  --deskY:calc(100svh - var(--rb) - var(--rh)*.2128);
+  --lw:clamp(150px,13.6vw,240px)}
+.plane{position:absolute;inset:0;will-change:transform}
+.pix{position:absolute;inset:0;width:100%;height:100%}
+.name{position:absolute;left:0;right:0;top:calc(var(--rt) + var(--rh)*.04);display:grid;grid-template-columns:1fr calc(var(--rw)*.37) 1fr;font-size:clamp(48px,6.5vw,132px);color:var(--blue);pointer-events:none}
+.nm{display:block;will-change:transform}
+#nmL{grid-column:1;justify-self:end}#nmR{grid-column:3;justify-self:start}
+.rig{transform-origin:50% var(--deskY)}
+.desk{position:absolute;left:-6vw;right:-6vw;top:var(--deskY);bottom:-12vh;background:linear-gradient(#FFFFFF,#F2F4FB 60%);border-top:2px solid #0B0F2E}
+.me{position:absolute;left:50%;bottom:var(--rb);width:var(--rw);max-width:none;margin-left:calc(var(--rw)*-.5);user-select:none;-webkit-user-drag:none}
+.sh{position:absolute;pointer-events:none;background:radial-gradient(closest-side,rgba(14,24,90,.34),rgba(14,24,90,0))}
+.sh-arm{top:calc(var(--deskY) + var(--rh)*.02);height:calc(var(--rh)*.07);width:calc(var(--rw)*.34)}
+.sh-arm.l{left:calc(50% - var(--rw)*.52)} .sh-arm.r{left:calc(50% + var(--rw)*.2)}
+.lid{position:absolute;left:50%;bottom:var(--rb);width:var(--rw);height:var(--rh);margin-left:calc(var(--rw)*-.5);pointer-events:none}
+.lid img{position:absolute;max-width:none;filter:drop-shadow(0 2px 2px rgba(14,24,90,.25))}
+.lid .s-hi{left:41.5%;top:83.4%;width:17%;rotate:-7deg}
+.lid .s-play,.lid .s-heart{display:none}
+/* the play and heart stickers float over the empty desk corner next to the planner */
+.fl{position:absolute;pointer-events:none}
+.fl img{display:block;width:100%;max-width:none;filter:drop-shadow(0 10px 12px rgba(14,24,90,.22))}
+.fl-play{width:calc(var(--rh)*.17);left:calc(50% - var(--rw)*.5 - var(--rh)*.365);bottom:calc(100svh - var(--deskY) + var(--rh)*.015);rotate:8deg}
+.fl-heart{width:calc(var(--rh)*.11);left:calc(50% - var(--rw)*.5 - var(--rh)*.165);bottom:calc(100svh - var(--deskY) + var(--rh)*.095);rotate:-12deg}
+.fl-heart .float{animation-duration:3.6s;animation-delay:-1.4s}
+.dp{position:absolute}
+.dp img{position:relative;z-index:1;width:100%;max-width:none}
+.dp::after{content:"";position:absolute;left:6%;right:6%;bottom:-3%;height:16%;background:radial-gradient(closest-side,rgba(14,24,90,.32),rgba(14,24,90,0))}
+/* still life on the desk: the planner lies flat on the left; camera, phone stand and controller share the right */
+.dp-cam{width:calc(var(--rh)*.15);left:calc(50% + var(--rw)*.5);bottom:calc(100svh - var(--deskY) - var(--rh)*.055)}
+.dp-plan{width:calc(var(--rh)*.25);left:calc(50% - var(--rw)*.5 - var(--rh)*.41);bottom:calc(100svh - var(--deskY) - var(--rh)*.15)}
+.dp-phone{width:calc(var(--rh)*.1);left:calc(50% + var(--rw)*.5 + var(--rh)*.17);bottom:calc(100svh - var(--deskY) - var(--rh)*.045);rotate:3deg}
+.dp-pad{width:calc(var(--rh)*.26);left:calc(50% + var(--rw)*.5 - var(--rh)*.02);bottom:calc(100svh - var(--deskY) - var(--rh)*.15)}
+/* flat things lie on the desk: seen from the desk's own eye level (a little foreshortened),
+   with a contact shadow that follows their outline instead of a loose oval under the box */
+.dp-plan img,.dp-pad img{scale:1 .8;transform-origin:50% 100%;filter:drop-shadow(0 2px 1.5px rgba(14,24,90,.4)) drop-shadow(0 8px 10px rgba(14,24,90,.17))}
+.dp-plan::after,.dp-pad::after{left:-5%;right:-5%;bottom:-6%;height:46%;background:radial-gradient(closest-side,rgba(14,24,90,.2),rgba(14,24,90,0))}
+.bub{position:absolute;left:calc(50% + var(--rw)*.17);top:calc(var(--rt) + var(--rh)*.31);width:calc(var(--rh)*.17)}
+.bub img{width:100%;max-width:none;filter:drop-shadow(0 16px 18px rgba(14,24,90,.28))}
+.float{animation:float 4.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+.intro{position:absolute;left:var(--sc-gutter);top:calc(var(--rt) + var(--rh)*.25);width:min(330px,25vw);z-index:4}
+.intro p{margin:0 0 20px;font-size:var(--sc-t-base);line-height:1.5;color:var(--sc-ink);text-wrap:pretty}
+.intro strong{font-weight:700}
+
+/* lanyard: strap pivots at the top, badge pivots at the swivel clip */
+.lan{position:absolute;right:clamp(6px,1vw,24px);top:calc(var(--lw)*-.36);width:var(--lw);z-index:6}
+.lan-strap{position:relative;transform-origin:53.1% 0;will-change:transform}
+.lan-strap>img{width:100%;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.lan-badge{position:absolute;left:0;top:calc(var(--lw)*1.6743);width:100%;padding:0;border:0;background:none;cursor:grab;touch-action:none;transform-origin:52.9% 1.14%;will-change:transform;border-radius:10px}
+.lan-badge:active{cursor:grabbing}
+.lan-badge img{width:100%;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 22px 26px rgba(14,24,90,.30))}
+.lan-win{position:absolute;left:11.13%;top:61.6%;width:84.6%;height:34.7%;pointer-events:none}
+
+/* CREATOR.EXE: one window grows out of the badge's printed window */
+.exe{position:absolute;inset:0;z-index:10;visibility:hidden;pointer-events:none;--focus:var(--lime)}
+.ico:focus-visible{outline-offset:6px}
+.exe.is-on{visibility:visible}
+.exe.is-open{pointer-events:auto}
+.exe-frame,.exe-body{position:absolute;inset:0}
+.exe-frame{background:#0B0F2E}
+.exe-body{background-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.075) 1px,transparent 1px);background-size:36px 36px}
+.exe-white{position:absolute;inset:0;background:#fff}
+.exe-bar-bg,.exe-title,.exe-btns{position:absolute;left:0;top:0;height:44px;transform-origin:0 0;will-change:transform}
+.exe-bar-bg{width:100%;background:var(--blue);border-bottom:3px solid #0B0F2E}
+.exe-title{display:flex;align-items:center;padding-left:16px;color:#fff;font-family:var(--sc-font-display);font-stretch:112%;font-weight:700;font-size:19px;letter-spacing:.03em;white-space:nowrap}
+.exe-btns{display:flex;align-items:center;gap:6px;padding-right:10px}
+.exe-btns i,.dlg-btns-ico i{width:26px;height:26px;background:#fff;border:2px solid #0B0F2E;border-radius:4px;display:grid;place-items:center}
+.exe-btns i::before,.dlg-btns-ico i::before{content:"";background:#0B0F2E}
+.exe-btns i:nth-child(1)::before,.dlg-btns-ico i:nth-child(1)::before{width:12px;height:3px;margin-top:8px}
+.exe-btns i:nth-child(2)::before,.dlg-btns-ico i:nth-child(2)::before{width:12px;height:10px;background:none;box-shadow:inset 0 0 0 2px #0B0F2E,inset 0 3px 0 #0B0F2E}
+.exe-btns i:nth-child(3)::before,.dlg-btns-ico i:nth-child(3)::before{width:14px;height:14px;clip-path:polygon(14% 0,50% 36%,86% 0,100% 14%,64% 50%,100% 86%,86% 100%,50% 64%,14% 100%,0 86%,36% 50%,0 14%)}
+.exe-content{--pad:clamp(20px,3vw,44px);position:absolute;left:calc(var(--m) + 3px);right:calc(var(--m) + 3px);top:calc(var(--m) + 47px);bottom:calc(var(--bar-h) + 22px + var(--m) + 3px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(18px,2.6vw,38px) clamp(16px,3vw,48px);padding:0 var(--pad) var(--pad);color:#F4F6FF;opacity:0}
+.exe-side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.exe-side .h2{color:#fff;font-size:clamp(2rem,1.2rem + 2.6vw,4.2rem)}
+.exe-side>p{margin:0;color:#D5DBFF;max-width:30ch;font-size:var(--sc-t-base)}
+.pp{position:relative;margin-top:auto;background:#fff;color:#0B0F2E;border:2px solid #0B0F2E;border-radius:14px;padding:12px 20px 20px;box-shadow:var(--sc-e3)}
+.pp-lbl{display:flex;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #DCE2F2;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B74A8}
+.pp b{display:block;font-family:var(--sc-font-display);font-stretch:112%;font-weight:800;font-size:clamp(22px,2vw,30px);line-height:1;letter-spacing:-.02em}
+.pp p{margin:10px 0 12px;color:#454D7E;font-size:15px;line-height:1.5}
+.pp small{display:block;font-size:13px;font-weight:600;color:#1F4BFF}
+.pp-head{position:absolute;right:-18px;bottom:calc(100% - 30px);width:clamp(84px,7.4vw,126px);max-width:none;rotate:8deg;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(5,12,70,.35))}
+
+/* the window is a photo editor: menu bar, tool palette, rulers, a transparent canvas */
+.ps-menu{grid-column:1/-1;margin-inline:calc(var(--pad)*-1);display:flex;align-items:center;gap:clamp(12px,1.5vw,24px);height:32px;padding:0 var(--pad);background:#fff;border-bottom:2px solid #0B0F2E;color:#0B0F2E;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.ps-menu i{flex:none;width:22px;height:22px;border-radius:5px;background:var(--navy);color:var(--lime);font:normal 900 11px/22px var(--sc-font-display);font-stretch:112%;text-align:center}
+.ps-menu span:last-child{margin-left:auto;color:#5A628F;font-weight:500}
+.ps-doc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;min-height:0}
+.ps-tools{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px;align-self:start;background:#fff;border:2px solid #0B0F2E;border-radius:10px;box-shadow:var(--sc-e2);color:#0B0F2E}
+.ps-tools>i{width:30px;height:30px;display:grid;place-items:center;border-radius:6px}
+.ps-tools>i.on{background:var(--lime)}
+.ps-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ps-sw{position:relative;width:30px;height:30px;margin-top:6px}
+.ps-sw::before,.ps-sw::after{content:"";position:absolute;width:17px;height:17px;border:2px solid #0B0F2E;border-radius:3px}
+.ps-sw::before{right:1px;bottom:1px;background:var(--pink)}
+.ps-sw::after{left:1px;top:1px;background:var(--lime)}
+.ps-win{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr);grid-template-rows:30px 18px minmax(0,1fr);min-height:0;border:2px solid #0B0F2E;border-radius:12px;background:repeating-conic-gradient(#2954FF 0 25%,#1F4BFF 0 50%) 0 0/28px 28px;box-shadow:var(--sc-e3)}
+.ps-tab{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 12px;background:#fff;border-bottom:2px solid #0B0F2E;border-radius:10px 10px 0 0;color:#5A628F;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden}
+.ps-tab b{color:#0B0F2E;font-weight:700}
+.ps-corner{background:#fff;border-right:1px solid #0B0F2E;border-bottom:1px solid #0B0F2E}
+.ps-rx,.ps-ry{position:relative;overflow:hidden;background-color:#fff;color:#5A628F;font-size:9px;font-weight:600;line-height:1}
+.ps-rx{border-bottom:1px solid #0B0F2E;background-image:linear-gradient(90deg,#0B0F2E 1px,transparent 1px),linear-gradient(90deg,#A3ABD1 1px,transparent 1px);background-size:50px 8px,10px 4px;background-repeat:repeat-x;background-position:0 100%,0 100%}
+.ps-ry{border-right:1px solid #0B0F2E;border-radius:0 0 0 10px;background-image:linear-gradient(#0B0F2E 1px,transparent 1px),linear-gradient(#A3ABD1 1px,transparent 1px);background-size:8px 50px,4px 10px;background-repeat:repeat-y;background-position:100% 0,100% 0}
+.ps-rx span{position:absolute;top:2px;padding-left:2px}
+.ps-ry span{position:absolute;left:1px;padding-top:2px;writing-mode:vertical-rl;rotate:180deg;translate:0 -100%}
+.ps-mk{position:absolute;left:0;top:0;background:var(--pink);opacity:0;transition:opacity 160ms var(--sc-ease-out)}
+.ps-rx .ps-mk{bottom:0;width:1.5px}
+.ps-ry .ps-mk{right:0;height:1.5px}
+.ps-burst{position:absolute;right:-26px;top:-38px;width:clamp(96px,8vw,126px);rotate:12deg;z-index:3;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(5,12,70,.3))}
+.ps-sp{position:absolute;width:22px;color:#fff;pointer-events:none}
+.ps-sp.a{left:calc(18px + 47%);top:calc(48px + 44%);width:16px;color:var(--lime)}
+.ps-sp.b{right:4%;top:calc(48px + 40%)}
+.ps-sp.c{left:calc(18px + 3%);bottom:4%;width:18px}
+.deskarea{position:relative;min-height:0;container-type:size}
+
+/* objects sit on the canvas by their centre, sized to fit the row in both directions */
+.ico{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:calc(var(--w)/var(--a)*-.5) 0 0 calc(var(--w)*-.5);display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;border:0;background:none;color:inherit;cursor:pointer;will-change:transform,opacity;opacity:0;border-radius:12px}
+.ico .obj{position:relative;display:block;width:100%}
+.ico img{display:block;width:100%;max-width:none;pointer-events:none;filter:drop-shadow(0 18px 20px rgba(5,12,70,.45))}
+.ico .lb{font-weight:600;font-size:14px;background:#fff;color:#0B0F2E;border:2px solid #0B0F2E;border-radius:8px;padding:3px 10px;white-space:nowrap;transition:background-color 160ms var(--sc-ease-out)}
+.ico[aria-pressed="true"] .lb{background:var(--lime)}
+@media (hover:hover) and (pointer:fine){.ico:hover .lb{background:var(--lime)}}
+/* the picked object gets a live selection: marching ants and transform handles */
+.sel{position:absolute;inset:-9px;opacity:0;transition:opacity 160ms var(--sc-ease-out);pointer-events:none}
+.ico[aria-pressed="true"] .sel{opacity:1}
+.sel>i{position:absolute;overflow:hidden}
+.sel>i::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff 0 6px,#0B0F2E 6px 12px)}
+.sel>i:nth-of-type(1){left:0;right:0;top:0;height:1.5px}
+.sel>i:nth-of-type(2){left:0;right:0;bottom:0;height:1.5px}
+.sel>i:nth-of-type(3){top:0;bottom:0;left:0;width:1.5px}
+.sel>i:nth-of-type(4){top:0;bottom:0;right:0;width:1.5px}
+.sel>i:nth-of-type(-n+2)::before{left:-12px}
+.sel>i:nth-of-type(n+3)::before{top:-12px;background:repeating-linear-gradient(180deg,#fff 0 6px,#0B0F2E 6px 12px)}
+.sel>b{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid #0B0F2E;translate:-50% -50%}
+.sel>b:nth-of-type(1){left:0;top:0}.sel>b:nth-of-type(2){left:50%;top:0}.sel>b:nth-of-type(3){left:100%;top:0}.sel>b:nth-of-type(4){left:100%;top:50%}
+.sel>b:nth-of-type(5){left:100%;top:100%}.sel>b:nth-of-type(6){left:50%;top:100%}.sel>b:nth-of-type(7){left:0;top:100%}.sel>b:nth-of-type(8){left:0;top:50%}
+@media (prefers-reduced-motion:no-preference){
+  .sel>i:nth-of-type(1)::before{animation:antsX .7s linear infinite}
+  .sel>i:nth-of-type(2)::before{animation:antsX .7s linear infinite reverse}
+  .sel>i:nth-of-type(3)::before{animation:antsY .7s linear infinite reverse}
+  .sel>i:nth-of-type(4)::before{animation:antsY .7s linear infinite}
+  .ps-burst{animation:burst 3.4s ease-in-out infinite}
+  .ps-sp{animation:tw 2.8s ease-in-out infinite}
+  .ps-sp.b{animation-delay:-1s}.ps-sp.c{animation-delay:-1.9s}
+}
+@keyframes antsX{to{transform:translateX(12px)}}
+@keyframes antsY{to{transform:translateY(12px)}}
+@keyframes burst{50%{transform:scale(1.06) rotate(-5deg)}}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.ico[data-k="0"]{--a:3.02;--x:18%;--y:22%;--w:min(31cqw,15cqh*3.02)}
+.ico[data-k="1"]{--a:.531;--x:50%;--y:23%;--w:min(15cqw,38cqh*.531)}
+.ico[data-k="2"]{--a:2.84;--x:82%;--y:22%;--w:min(31cqw,16cqh*2.84)}
+.ico[data-k="3"]{--a:1.438;--x:18%;--y:71%;--w:min(28cqw,23cqh*1.438)}
+.ico[data-k="4"]{--a:2.08;--x:51%;--y:71%;--w:min(29cqw,19cqh*2.08)}
+.ico[data-k="5"]{--a:.512;--x:83%;--y:69%;--w:min(14cqw,36cqh*.512)}
+
+@media (max-width:760px){
+  .st1{--rh:min(56svh,112vw);--rb:calc(var(--bar-h) + 22px);--lw:clamp(104px,30vw,140px)}
+  .name{display:flex;flex-direction:column;align-items:flex-start;left:var(--sc-gutter);right:auto;top:max(56px,9svh);font-size:clamp(40px,13vw,76px)}
+  .intro{top:calc(max(56px,9svh) + clamp(40px,13vw,76px)*1.72 + 14px);width:min(57vw,300px)}
+  .intro p{font-size:14.5px}
+  .intro-now{display:none}
+  .intro .btn{display:none}
+  .dp,.sh-arm,.fl{display:none}
+  .lid .s-hi{left:17%;top:83.2%;rotate:-9deg}
+  .lid .s-play{display:block;left:55%;top:84.6%;width:14%;rotate:7deg}
+  .lid .s-heart{display:block;left:71.5%;top:88.4%;width:7.5%;rotate:12deg}
+  .bub{left:auto;right:5vw;top:calc(var(--rt) + var(--rh)*.4);width:calc(var(--rh)*.19)}
+  .exe-content{--pad:14px;grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);gap:10px}
+  .ps-menu{height:28px;font-size:12px;gap:12px}
+  .ps-menu span:last-child{display:none}
+  .ps-doc{grid-template-columns:1fr}
+  .ps-tools{display:none}
+  .ps-win{grid-template-columns:12px minmax(0,1fr);grid-template-rows:26px 12px minmax(0,1fr);background-size:22px 22px}
+  .ps-tab{font-size:11.5px;padding:0 10px}
+  .ps-rx span,.ps-ry span{display:none}
+  .ps-rx{background-size:50px 6px,10px 3px}.ps-ry{background-size:6px 50px,3px 10px}
+  .ps-burst{width:68px;right:-6px;top:-26px}
+  .ps-sp.a{left:52%;top:40%}
+  .exe-side{position:relative;gap:8px}
+  .exe-side>p{font-size:14px;max-width:24ch}
+  .pp{position:static;margin-top:6px;padding:10px 14px 12px}
+  .pp-lbl{margin-bottom:8px;padding-bottom:6px}
+  .pp-head{right:-6px;bottom:calc(100% - 22px);width:66px}
+  .pp p{font-size:13px;margin:6px 0 8px}
+  .ico{gap:7px}
+  .ico .lb{font-size:11px;padding:2px 6px;border-width:1.5px}
+  .sel{inset:-6px}
+  .ico[data-k="0"]{--x:17%;--y:26%;--w:min(30cqw,12cqh*3.02)}
+  .ico[data-k="1"]{--x:50%;--y:24%;--w:min(16cqw,30cqh*.531)}
+  .ico[data-k="2"]{--x:83%;--y:26%;--w:min(30cqw,12cqh*2.84)}
+  .ico[data-k="3"]{--x:17%;--y:71%;--w:min(29cqw,18cqh*1.438)}
+  .ico[data-k="4"]{--x:50%;--y:72%;--w:min(28cqw,15cqh*2.08)}
+  .ico[data-k="5"]{--x:83%;--y:69%;--w:min(15cqw,28cqh*.512)}
+  .task-tabs{mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 22px),transparent)}
+}
+
+/* ---------- act 2: Fluvow. the app's real screens slide through one phone ---------- */
+.flu{background:linear-gradient(180deg,#fff 0%,#EEF2FF 100%);padding-block:var(--sc-section) calc(var(--sc-section) + 10px);overflow:hidden}
+.flu-copy{max-width:46rem;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.flu-logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;color:#002ED9;margin:0}
+.flu-logo svg{width:44px;height:44px}
+.flu .h2{color:#0B0F2E;text-wrap:balance}
+.flu .sc-lede{color:#454D7E;font-size:var(--sc-t-lg);text-wrap:pretty}
+.flu-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0}
+/* the strip: screens ride left in steps, the phone stays put and shows whichever one is under it */
+.fx{--wp:min(20vw,290px,calc(64svh*.4392));--wc:calc(var(--wp)/1.45);position:relative;margin-top:clamp(36px,5vw,72px);height:calc(var(--wp)*2.4 + 48px);touch-action:pan-y}
+.fx-strip{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 15%,#000 85%,transparent 100%)}
+.fx-c{position:absolute;left:50%;top:50%;width:var(--wc);aspect-ratio:585/1332;margin:calc(var(--wc)*-1.1385) 0 0 calc(var(--wc)*-.5);border-radius:calc(var(--wc)*.12);overflow:hidden;background:#E6EBFF;box-shadow:0 18px 40px rgba(14,24,90,.13),0 0 0 1px rgba(14,24,90,.06);cursor:pointer;will-change:transform}
+.fx-c img,.fx-in img{display:block;width:100%;height:100%;max-width:none}
+.fx-ph{position:absolute;left:50%;top:50%;width:calc(var(--wp)*1.07);translate:-50% -50%;z-index:2;pointer-events:none}
+.fx-fr{position:relative;padding:calc(var(--wp)*.035);border-radius:calc(var(--wp)*.17);background:#0B0F2E;box-shadow:0 0 0 2px #2A2F4A inset,0 50px 90px rgba(14,24,90,.26),0 16px 30px rgba(14,24,90,.18)}
+.fx-scr{position:relative;aspect-ratio:585/1332;border-radius:calc(var(--wp)*.135);overflow:hidden;background:#E6EBFF;isolation:isolate}
+.fx-in img{position:absolute;inset:0;will-change:transform}
+.fx-isl{position:absolute;left:50%;top:calc(var(--wp)*.035);width:29%;height:calc(var(--wp)*.078);translate:-50% 0;border-radius:99px;background:#05070F;z-index:3}
+/* two notes pop beside the phone, one pair per screen */
+.fx-chip{position:absolute;z-index:4;min-width:calc(var(--wp)*.66);padding:12px 16px 13px;border-radius:16px;border:2px solid #0B0F2E;background:#fff;box-shadow:5px 5px 0 #0B0F2E;color:#0B0F2E}
+.fx-chip b{display:block;font-family:var(--sc-font-display);font-stretch:125%;font-weight:900;font-size:clamp(20px,1.8vw,29px);line-height:1;letter-spacing:-.02em;color:#1F44E8;text-transform:uppercase;white-space:nowrap}
+.fx-chip span{display:block;margin-top:6px;font-size:13px;line-height:1.35;font-weight:600;color:#454D7E;max-width:19ch}
+.fx-a{left:-40%;top:17%;rotate:-4deg}
+.fx-b{right:-42%;top:60%;rotate:3deg;background:#FFC83D}
+.fx-b b{color:#0B0F2E}
+.fx-b span{color:#3B2F06}
+.fx-head{position:absolute;width:38%;right:-23%;top:-8%;rotate:9deg;z-index:5;max-width:none;filter:drop-shadow(0 18px 20px rgba(14,24,90,.25))}
+.fx-mic{position:absolute;width:27%;left:-36%;bottom:2%;rotate:-8deg;z-index:5;max-width:none;filter:drop-shadow(0 20px 22px rgba(14,24,90,.28))}
+.fx-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(14px,2vw,26px)}
+.fx-btn{width:46px;height:46px;border-radius:50%;border:2px solid #0B0F2E;background:#fff;color:#0B0F2E;display:grid;place-items:center;cursor:pointer;padding:0}
+.fx-btn svg{width:18px;height:18px;fill:currentColor}
+.fx-btn:active{transform:scale(.94)}
+.fx-btn .i-play{display:none}
+.fx-btn[aria-pressed="true"] .i-play{display:block}
+.fx-btn[aria-pressed="true"] .i-pause{display:none}
+.fx-name{min-width:13ch;padding:11px 18px;border-radius:999px;background:#0B0F2E;color:#fff;font-weight:700;font-size:14px;text-align:center}
+@media (max-width:760px){
+  .fx{--wp:min(54vw,270px,calc(56svh*.4392))}
+  .fx-strip{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .fx-chip{min-width:0;max-width:42vw;padding:8px 11px 9px;border-radius:12px;box-shadow:3px 3px 0 #0B0F2E}
+  .fx-chip b{font-size:16px}
+  .fx-chip span{margin-top:4px;font-size:11.5px;line-height:1.3}
+  .fx-a{left:-33%;top:11%}
+  .fx-b{right:-33%;top:67%}
+  .fx-head{width:32%;right:-16%;top:-7%}
+  .fx-mic{width:22%;left:-27%;bottom:34%}
+}
+
+/* ---------- act 3: process rail ---------- */
+.pro{background:var(--navy)}
+.pro-st{display:flex;align-items:center;padding-bottom:calc(var(--bar-h) + 20px);background:var(--navy)}
+.rail{align-items:stretch;padding-inline:var(--sc-gutter)}
+.rail-lead{flex:0 0 min(30rem,40vw);padding-right:5vw;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.rail-lead .h2{color:#fff}
+.pro-head{width:clamp(96px,8vw,140px);max-width:none;rotate:-7deg;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35))}
+.rail-lead p{margin:0;color:#CDD5FF;max-width:32ch}
+.step{flex:0 0 clamp(290px,29vw,440px);padding:8px 2.6vw 8px;border-left:1px solid rgba(205,213,255,.22);display:flex;flex-direction:column;justify-content:center;gap:14px;color:#F4F6FF}
+.step img{width:58px;height:58px;max-width:none}
+.step h3{font-family:var(--sc-font-display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(36px,3.4vw,62px);line-height:.9;letter-spacing:-.03em;margin:0}
+.step p{margin:0;color:#CDD5FF;font-size:16px;line-height:1.55;max-width:30ch}
+.step small{font-size:15px;font-weight:600;line-height:1.4;color:var(--lime);max-width:28ch}
+.step small span{display:block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9FAAE8}
+.rail-end{flex:0 0 min(30rem,72vw);padding-left:4vw;display:flex;align-items:center;border-left:1px solid rgba(205,213,255,.22)}
+.rail-end p{margin:0;font-family:var(--sc-font-display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(34px,3.6vw,60px);line-height:.92;color:var(--lime);letter-spacing:-.02em}
+@media (prefers-reduced-motion:no-preference){
+  .step{opacity:.55;transform:translateY(18px);transition:opacity 520ms var(--sc-ease-out),transform 520ms var(--sc-ease-out)}
+  .step.in{opacity:1;transform:none}
+}
+@media (max-width:760px){.rail-lead{flex-basis:84vw}.step{flex-basis:80vw;padding-inline:7vw;gap:18px}.step img{width:84px;height:84px}.step h3{font-size:clamp(30px,9vw,46px)}.step p{font-size:17px}.rail-end p{font-size:clamp(40px,12vw,56px)}}
+
+/* ---------- act 5: the road so far ---------- */
+/* ACT 5 · the road so far: a winding line on plain paper, Robin's head rides it as the page scrolls and each milestone lights up */
+.jal{background:var(--paper);padding-block:var(--sc-section) calc(var(--sc-section) + 40px)}
+.jal-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(28px,4vw,56px)}
+.trk{position:relative;aspect-ratio:10/7}
+.trk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ms li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 16px;border-radius:12px;color:#5A628F;transition:background-color 300ms var(--sc-ease-out),color 300ms var(--sc-ease-out)}
+.ms li span{font-weight:700;font-size:13px;padding-top:3px;white-space:nowrap}
+.ms li b{display:block;color:inherit;font-size:17px}
+.ms li.lit{color:#0B0F2E}
+.ms li.now{background:#fff;box-shadow:var(--sc-e1)}
+.ms li.now span{color:var(--blue)}
+@media (max-width:860px){.jal-g{grid-template-columns:1fr}}
+
+/* ---------- act 5: the dialog ---------- */
+.end{background:var(--blue)}
+.end-st{display:grid;place-items:center;padding:clamp(20px,13svh - 30px,96px) 16px calc(var(--bar-h) + 64px);background-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:36px 36px}
+.dlg-in{width:min(660px,100%);will-change:transform}
+.dlg{position:relative;width:100%;background:#fff;color:#0B0F2E;border:3px solid #0B0F2E;border-radius:16px;box-shadow:0 10px 0 -2px rgba(5,12,70,.35),var(--sc-e3)}
+.dlg-bar{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 10px 0 16px;background:var(--blue);color:#fff;border-bottom:3px solid #0B0F2E;border-radius:12px 12px 0 0;font-family:var(--sc-font-display);font-stretch:112%;font-weight:700;letter-spacing:.03em}
+.dlg-btns-ico{display:flex;gap:6px}
+.dlg-body{padding:clamp(22px,min(4vw,5svh),44px);display:flex;flex-direction:column;gap:16px}
+.dlg-body .disp{font-size:clamp(34px,min(5.2vw,8.4svh),68px);color:var(--blue)}
+.dlg-body p{margin:0;color:#454D7E;max-width:44ch}
+.dlg-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.dlg .btn{border-color:#0B0F2E}
+.dlg-hi{position:absolute;width:clamp(96px,min(11.5vw,17svh),156px);right:-7%;top:auto;bottom:calc(100% - 72px);rotate:9deg;max-width:none;filter:drop-shadow(0 12px 16px rgba(5,12,70,.35));pointer-events:none}
+@media (max-width:760px){.dlg-hi{right:-2%}}
+/* the ending stays alive: marquee bands, drifting stickers, twinkling tiles and a trail that follows the cursor or a finger */
+.end-st{overflow:hidden} /* the engine keeps it sticky; sticky also anchors the layers inside */
+.end-fx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.dlg-in{position:relative;z-index:2}
+.foot{z-index:2}
+.mq{position:absolute;left:-20%;width:140%;white-space:nowrap;overflow:hidden}
+.mq-a{top:9%;rotate:-6deg}
+.mq-b{bottom:calc(var(--bar-h) + 72px);rotate:3deg}
+.mq-t{display:inline-flex;align-items:center;gap:.32em;animation:mq 46s linear infinite;font-family:var(--sc-font-display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(60px,10vw,168px);line-height:1.05;letter-spacing:-.02em}
+.mq-a .mq-t{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.24)}
+.mq-b .mq-t{color:rgba(255,255,255,.09);animation-duration:38s;animation-direction:reverse}
+.mq-s{flex:none;width:.42em;height:.42em;background:var(--lime);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.mq-b .mq-s{background:var(--pink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.flt{position:absolute;max-width:none;filter:drop-shadow(0 10px 12px rgba(5,12,70,.35));animation:flt 6s ease-in-out infinite alternate}
+.f-play{width:clamp(70px,7vw,112px);left:7%;top:24%;rotate:-10deg}
+.f-heart{width:clamp(44px,4.4vw,70px);left:15%;bottom:30%;rotate:12deg;animation-duration:4.6s;animation-delay:-2s}
+.f-rec{width:clamp(80px,8vw,124px);right:8%;bottom:27%;rotate:8deg;animation-duration:5.4s;animation-delay:-1s}
+.f-clap{width:clamp(70px,7vw,110px);right:12%;top:15%;rotate:-6deg;animation-duration:7s;animation-delay:-3s}
+.f-cur{width:clamp(40px,3.6vw,58px);left:30%;top:12%;rotate:-14deg;animation-duration:5s;animation-delay:-4s}
+@keyframes flt{from{transform:translate3d(0,0,0) rotate(-4deg)}to{transform:translate3d(0,-16px,0) rotate(5deg)}}
+.tw{position:absolute;width:30px;height:30px;border-radius:3px;background:var(--c);opacity:0;animation:tw 5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}12%,40%{opacity:1;transform:none}55%{opacity:0;transform:scale(.6)}}
+.trl{position:absolute;width:30px;height:30px;border-radius:3px;background:var(--lime);opacity:0}
+.trl.on{animation:trl .75s ease-out forwards}
+@keyframes trl{0%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.4)}}
+@media (max-width:760px){.f-cur,.f-heart,.f-rec{display:none}.f-play{left:3%;top:10%}.f-clap{right:4%;top:7%}.mq-a{top:4%}.mq-b{bottom:calc(var(--bar-h) + 96px)}}
+@media (prefers-reduced-motion:reduce){.mq-t,.flt{animation:none}.tw{animation:none;opacity:.55}}
+.dlg-spark{position:absolute;width:clamp(48px,6vw,72px);left:-5%;bottom:-8%;rotate:-12deg;max-width:none;pointer-events:none}
+.foot{position:absolute;left:0;right:0;bottom:calc(var(--bar-h) + 26px);display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#DCE2FF;padding:0 16px;text-align:center}
+
+/* ---------- act 3: the work folder opens, then the camera dives through it ---------- */
+.wk{background:var(--blue)}
+.wk-st{--top:68px;--bot:calc(var(--bar-h) + 26px);overflow:hidden;background-color:var(--blue);background-image:radial-gradient(ellipse at 50% 46%,rgba(10,20,80,0) 38%,rgba(10,20,80,.5)),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;background-position:center}
+.wk-ring,.wk-pl{position:absolute;left:0;right:0;top:var(--top);bottom:var(--bot);transform-origin:50% 50%;will-change:transform,opacity}
+.wk-ring{left:var(--sc-gutter);right:var(--sc-gutter);border:2px solid rgba(255,255,255,.55);border-radius:28px;opacity:0;pointer-events:none}
+.wk-pl{container-type:size;visibility:hidden;pointer-events:none}
+.wk-pl.is-live{pointer-events:auto}
+
+/* intro: a folder on the desktop */
+.wk-in{position:absolute;left:var(--sc-gutter);right:var(--sc-gutter);top:calc(var(--top) + 2svh);text-align:center;z-index:30}
+.wk-in .h2{color:#fff;font-size:clamp(2.4rem,1.4rem + 3.6vw,5.4rem)}
+.wk-in p{margin:14px auto 0;color:#DCE2FF;max-width:34ch;font-size:var(--sc-t-lg)}
+.fd{--fw:min(34vw,40svh,440px);position:absolute;left:50%;top:calc(var(--top) + (100svh - var(--top) - var(--bot))*.64);width:var(--fw);aspect-ratio:1.3;margin:calc(var(--fw)/-2.6) 0 0 calc(var(--fw)/-2);transform-origin:50% 34%;z-index:29;perspective:calc(var(--fw)*2.2);will-change:transform,opacity;pointer-events:none}
+/* a realistic folder: soft gradients and light instead of ink outlines, lime and green dominant */
+.fd-back{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 30px 34px rgba(5,12,70,.5)) drop-shadow(0 6px 8px rgba(5,12,70,.25))}
+.fd-pp{position:absolute;max-width:none;border:calc(var(--fw)*.012) solid #fff;border-radius:calc(var(--fw)*.016);box-shadow:0 6px 14px rgba(10,30,0,.28),0 1px 2px rgba(10,30,0,.25);will-change:transform}
+.fd-pp.a{width:52%;left:7%;top:9%;rotate:-8deg}
+.fd-pp.b{width:30%;left:58%;top:4%;rotate:9deg}
+.fd-pp.c{width:46%;left:27%;top:6%;rotate:1deg}
+.fd-front{position:absolute;left:0;right:0;bottom:0;height:80%;overflow:hidden;border-radius:calc(var(--fw)*.055);transform-origin:50% 100%;will-change:transform;
+  background:radial-gradient(130% 90% at 22% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 58%),linear-gradient(180deg,#C9FF66 0%,#AEF934 52%,#8EDF1C 100%);
+  box-shadow:inset 0 calc(var(--fw)*.004) 0 rgba(255,255,255,.9),inset 0 calc(var(--fw)*-.04) calc(var(--fw)*.07) rgba(40,110,0,.24),inset calc(var(--fw)*.01) 0 calc(var(--fw)*.02) rgba(255,255,255,.25),0 calc(var(--fw)*-.012) calc(var(--fw)*.03) rgba(20,60,0,.32)}
+.fd-front::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fd-lab{position:absolute;left:8%;top:11%;margin:0;font-family:var(--sc-font-display);font-stretch:125%;font-weight:900;font-size:calc(var(--fw)*.064);line-height:.98;letter-spacing:.005em;text-transform:uppercase;color:#0B0F2E}
+.fd-lab b{color:var(--blue);font-weight:900}
+.fd-chk{position:absolute;right:0;bottom:0;width:48%;height:calc(var(--fw)*.084);background:conic-gradient(var(--blue) 25%,transparent 0 50%,var(--blue) 0 75%,transparent 0) 0 0/calc(var(--fw)*.084) calc(var(--fw)*.084)}
+
+/* the explorer strip: one tab per folder */
+.wk-bar{position:absolute;left:var(--sc-gutter);right:var(--sc-gutter);top:14px;display:flex;align-items:center;gap:10px;z-index:31;opacity:0;visibility:hidden}
+.wk-path{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:2px solid #0B0F2E;border-radius:10px;background:#fff;color:#0B0F2E;font-weight:700;font-size:14px}
+.wk-path svg,.wk-tabs svg{width:18px;height:18px;flex:none}
+.wk-tabs{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+.wk-tabs::-webkit-scrollbar{display:none}
+.wk-tabs button{flex:none;display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border:2px solid #0B0F2E;border-radius:10px;background:rgba(255,255,255,.92);color:#0B0F2E;font:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:background-color 160ms var(--sc-ease-out)}
+.wk-tabs button[aria-current="true"]{background:var(--lime)}
+@media (hover:hover) and (pointer:fine){.wk-tabs button:hover{background:#fff}.wk-tabs button[aria-current="true"]:hover{background:var(--lime)}}
+
+/* each folder: a title and its pieces */
+.wk-t{position:absolute;left:var(--tx,5%);top:var(--ty,50%);width:var(--tw,31cqw);translate:0 -50%;color:#fff}
+.wk-n{font-family:var(--sc-font-display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(40px,5.2cqw,100px);line-height:.88;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.wk-t p{margin:16px 0 0;color:#DCE2FF;font-size:clamp(15px,1.2cqw,19px);line-height:1.5;max-width:30ch;text-wrap:pretty}
+.wk-t .btn{margin-top:20px}
+.wp{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;translate:-50% -50%;rotate:var(--r,0deg);background:#fff;color:#0B0F2E;border:2px solid #0B0F2E;border-radius:12px;box-shadow:0 22px 34px -10px rgba(5,12,70,.6);transition:rotate 260ms var(--sc-ease-out),translate 260ms var(--sc-ease-out)}
+@media (hover:hover) and (pointer:fine){.wp:hover{rotate:0deg;translate:-50% calc(-50% - 8px);z-index:5}}
+.wp:focus-within{z-index:5}
+.wp-bar{display:flex;align-items:center;gap:5px;height:26px;padding:0 6px 0 10px;border-bottom:2px solid #0B0F2E;font-size:11.5px;font-weight:700;white-space:nowrap}
+.wp-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wp-bar i{flex:none;width:11px;height:11px;border:1.5px solid #0B0F2E;border-radius:3px;background:#fff}
+.wp-bar i:last-child{background:var(--pink)}
+.wp-mw{position:relative;display:block;aspect-ratio:var(--ar);overflow:hidden;border-radius:0 0 10px 10px;background:#DCE2F2}
+.wp-m{display:block;width:100%;height:100%;object-fit:cover}
+.wp-play{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border:2px solid #0B0F2E;border-radius:999px;background:#fff;font-size:11.5px;font-weight:700;color:#0B0F2E}
+.wp-play svg{width:12px;height:12px;fill:currentColor}
+.wp-open{position:absolute;left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px);padding:0;border:0;border-radius:12px;background:none;cursor:zoom-in}
+.wp-open:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+/* a phone instead of a window */
+.wp--ph{background:#0B0F2E;border-radius:clamp(22px,2.4cqw,34px);padding:clamp(6px,.6cqw,9px)}
+.wp--ph .wp-mw{border-radius:clamp(16px,1.8cqw,26px);background:#fff}
+.wp--ph .wp-open{border-radius:inherit}
+.wp-tag{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% 0;padding:4px 11px;border:2px solid #0B0F2E;border-radius:8px;background:#fff;color:#0B0F2E;font-size:12.5px;font-weight:700;white-space:nowrap}
+.wk-note{position:absolute;left:var(--x);top:var(--y);width:var(--w,15cqw);margin:0;padding:12px 14px;translate:-50% -50%;rotate:var(--r,-5deg);background:var(--c,var(--pink));color:#0B0F2E;border:2px solid #0B0F2E;border-radius:4px 4px 14px 4px;box-shadow:0 12px 18px -6px rgba(5,12,70,.5);font-family:"Plus Jakarta Sans",var(--sc-font-text);font-weight:800;font-size:clamp(13px,1.05cqw,16px);line-height:1.25;pointer-events:none;z-index:3}
+@media (prefers-reduced-motion:no-preference){.wk-pl.is-live .yn-pan{animation:pan 26s ease-in-out 1s infinite alternate}}
+@keyframes pan{to{transform:translateY(calc(-100% + 100cqh))}}
+.yn-mw{container-type:size}
+.yn-pan{display:block;width:100%;max-width:none;height:auto}
+
+/* the sample script */
+.sd{container-type:inline-size;height:100%;overflow:hidden;padding:4% 4.6%;background:#FFFEF8;font-family:"Plus Jakarta Sans",var(--sc-font-text);color:#1B2048;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.sd-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:2cqw;border-bottom:2px solid #1B2048}
+.sd-hd b{font-size:clamp(11px,2.3cqw,15px);letter-spacing:.06em;text-transform:uppercase}
+.sd-hd span{font-size:clamp(10px,1.9cqw,13px);color:#5A628F;font-weight:600}
+.sd h4{margin:2.6cqw 0 1.6cqw;font-size:clamp(16px,4.2cqw,28px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.sd-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2.4cqw}
+.sd-meta span{padding:3px 9px;border-radius:999px;background:#EEF1F8;font-size:clamp(10px,1.8cqw,12.5px);font-weight:700}
+.sd table{width:100%;border-collapse:collapse;font-size:clamp(10.5px,1.95cqw,13.5px);line-height:1.42}
+.sd th{text-align:left;padding:0 1.4cqw 1.2cqw 0;font-size:clamp(9px,1.6cqw,11px);letter-spacing:.08em;text-transform:uppercase;color:#5A628F}
+.sd td{vertical-align:top;padding:1.5cqw 1.6cqw 1.5cqw 0;border-top:1px solid #E1E4EF}
+.sd td:first-child{font-weight:800;color:var(--blue);white-space:nowrap;width:1%}
+.sd td:nth-child(2){color:#5A628F;width:42%}
+.sd td:last-child{font-weight:600}
+
+/* Reboot 26, drawn from its own interface */
+
+/* positions: desktop */
+.wk-pl[data-i="1"] .wk-t{--tx:62%;--tw:34cqw}
+.wk-pl[data-i="2"] .wk-t{--ty:27%}
+.wk-pl[data-i="3"] .wk-n{font-size:clamp(36px,4.1cqw,80px)}
+.wk-pl[data-i="0"] .wk-n{font-size:clamp(34px,4.1cqw,80px)}
+.p-gt3{--ar:.75;--x:47%;--y:50%;--r:-2deg;--w:min(20cqw,54cqh)}
+.p-ecl{--ar:.5625;--x:64%;--y:46%;--r:3deg;--w:min(13cqw,40cqh)}
+.p-lbx{--ar:.5625;--x:77%;--y:55%;--r:-2.5deg;--w:min(13cqw,40cqh)}
+.p-jaw{--ar:.5625;--x:90%;--y:47%;--r:2deg;--w:min(13cqw,40cqh)}
+.p-car{--ar:1.208;--x:27%;--y:49%;--r:-2deg;--w:min(38cqw,92cqh)}
+.p-reel{--ar:.5625;--x:51%;--y:54%;--r:4deg;--w:min(19cqw,46cqh)}
+.p-kat{--ar:1.7778;--x:20%;--y:74%;--r:-3deg;--w:min(27cqw,60cqh)}
+.p-pmb{--ar:.7045;--x:44%;--y:50%;--r:2deg;--w:min(21cqw,46cqh)}
+.p-stk{--ar:1.605;--x:72%;--y:25%;--r:3deg;--w:min(28cqw,60cqh)}
+.p-rgh{--ar:.8;--x:63%;--y:70%;--r:-4deg;--w:min(15cqw,34cqh)}
+.p-3dr{--ar:1;--x:77.5%;--y:67%;--r:3deg;--w:min(12cqw,26cqh)}
+.p-3dl{--ar:1;--x:90.5%;--y:73%;--r:-3deg;--w:min(12cqw,26cqh)}
+.p-scr{--ar:1.22;--x:57%;--y:53%;--r:1.5deg;--w:min(35cqw,68cqh,580px)}
+.n-scr{--x:43%;--y:17%;--w:min(14cqw,180px);--r:-7deg}
+.p-yn{--ar:.75;--x:87%;--y:55%;--r:3deg;--w:min(21cqw,44cqh)}
+.n-yn{--x:89%;--y:17%;--w:min(14cqw,190px);--r:6deg;--c:var(--lime)}
+.p-app{--ar:.4621;--x:56%;--y:48%;--r:-3deg;--w:min(16cqw,36cqh)}
+.p-rb{--ar:.4621;--x:79%;--y:50%;--r:3deg;--w:min(16cqw,36cqh)}
+
+@media (max-width:760px){
+  .wk-st{--top:60px}
+  .wk-bar{top:10px;gap:6px;right:0;padding-right:var(--sc-gutter)}
+  .wk-path{display:none}
+  .wk-tabs button{height:36px;padding:0 11px;font-size:13px}
+  .wk-tabs{mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .wk-in p{font-size:16px}
+  .fd{--fw:min(70vw,34svh)}
+  .wk-t{--tx:6%;--ty:13%;--tw:88cqw}
+  .wk-pl[data-i="1"] .wk-t{--tx:6%;--tw:88cqw}
+  .wk-pl[data-i="2"] .wk-t{--ty:12%}
+  .wk-pl[data-i="4"] .wk-t{--ty:15%}
+  .wk-n{font-size:clamp(34px,11cqw,56px)}
+  .wk-t p{font-size:14px;margin-top:8px;max-width:34ch}
+  .wk-t .btn{margin-top:10px;min-height:40px;padding:8px 14px;font-size:14px}
+  .wp-bar{height:22px;font-size:10px;padding-left:7px}
+  .wp-bar i{width:9px;height:9px}
+  .wp-play{height:24px;padding:0 8px 0 7px;font-size:10px;right:6px;bottom:6px}
+  .wp-tag{font-size:11px;padding:3px 8px;top:calc(100% + 8px)}
+  .wk-note{font-size:12px;padding:8px 10px}
+  .wk-pl[data-i="0"] .wk-n{font-size:clamp(30px,9.4cqw,50px)}
+  .p-gt3{--x:50%;--y:50%;--w:min(46cqw,26cqh)}
+  .p-ecl{--x:20%;--y:83%;--w:min(26cqw,14cqh)}
+  .p-lbx{--x:50%;--y:84%;--w:min(26cqw,14cqh)}
+  .p-jaw{--x:80%;--y:83%;--w:min(26cqw,14cqh)}
+  .p-car{--x:50%;--y:46%;--w:min(84cqw,48cqh)}
+  .p-reel{--x:72%;--y:76%;--w:min(36cqw,30cqh)}
+  .p-kat{--x:30%;--y:36%;--w:min(52cqw,36cqh)}
+  .p-stk{--x:70%;--y:48%;--w:min(54cqw,36cqh)}
+  .p-pmb{--x:24%;--y:68%;--w:min(36cqw,18cqh)}
+  .p-rgh{--x:54%;--y:76%;--w:min(30cqw,17cqh)}
+  .p-3dr{--x:83%;--y:67%;--w:min(26cqw,14cqh)}
+  .p-3dl{--x:81%;--y:86%;--w:min(26cqw,14cqh)}
+  .wk-pl[data-i="3"] .wk-n{font-size:clamp(32px,10cqw,52px)}
+  .p-scr{--ar:.82;--x:35%;--y:56%;--w:min(58cqw,32cqh)}
+  .n-scr{--x:73%;--y:33%;--w:40cqw}
+  .p-yn{--x:76%;--y:77%;--w:min(38cqw,24cqh)}
+  .n-yn{--x:80%;--y:56%;--w:34cqw}
+  .p-app{--x:28%;--y:61%;--w:min(40cqw,26cqh)}
+  .p-rb{--x:72%;--y:62%;--w:min(40cqw,26cqh)}
+}
+
+/* the viewer: any piece, full size */
+.vw{width:min(1120px,94vw);max-width:none;max-height:92svh;padding:0;border:3px solid #0B0F2E;border-radius:16px;background:#fff;color:#0B0F2E;box-shadow:0 10px 0 -2px rgba(5,12,70,.35),var(--sc-e3);overflow:hidden}
+.vw[open]{display:flex;flex-direction:column}
+.vw::backdrop{background:rgba(7,13,58,.72)}
+html:has(.vw[open]){overflow:hidden}
+.vw-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;padding:0 8px 0 16px;background:var(--blue);color:#fff;border-bottom:3px solid #0B0F2E;font-family:var(--sc-font-display);font-stretch:112%;font-weight:700;font-size:17px;letter-spacing:.02em}
+.vw-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-x{flex:none;width:34px;height:34px;display:grid;place-items:center;padding:0;border:2px solid #0B0F2E;border-radius:6px;background:#fff;cursor:pointer}
+.vw-x svg{width:14px;height:14px;fill:none;stroke:#0B0F2E;stroke-width:3;stroke-linecap:round}
+.vw-b{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;background:#EEF1F8;overscroll-behavior:contain}
+.vw-b>video,.vw-b>img.fit{display:block;max-width:100%;max-height:calc(92svh - 150px);width:auto;height:auto;margin:auto}
+.vw-b>img.tall{display:block;width:min(820px,100%);height:auto;max-width:none}
+.vw-b>.sd{height:auto;width:min(760px,100%);mask-image:none;-webkit-mask-image:none;padding:28px 32px;margin:16px}
+.vw-b>.vw-ph{width:min(360px,80vw);margin:20px auto;border-radius:34px;padding:9px;background:#0B0F2E}
+.vw-b>.vw-ph>*{border-radius:26px;overflow:hidden}
+.vw-b>.vw-ph img{display:block;width:100%}
+.vw-f{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 18px;border-top:2px solid #0B0F2E}
+.vw-f p{margin:0;max-width:70ch;font-size:15px;line-height:1.5;color:#454D7E}
+.vw-f .btn{min-height:42px;padding:8px 16px;font-size:15px}
+.vw-f .btn[hidden]{display:none}
+@media (max-width:760px){.vw{width:96vw;max-height:94svh}.vw-f{padding:10px 12px}.vw-f p{font-size:13.5px}.vw-b>.sd{padding:18px;margin:8px}}
+
+/* the CREATOR.EXE card points to the work */
+.exe-go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:5px}
+.exe-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.exe-go{font-size:13px}}
+
+/* reduced motion: fewer and gentler, the composition stays */
+@media (prefers-reduced-motion:reduce){
+  .float{animation:none}
+  .btn,.task a{transition:none}
+  /* without motion a pinned hold is just a stalled page: the hero pin is shortened
+     and the process rail is laid out as a grid instead of a sideways scroller */
+  .a1{height:260vh!important}
+  .anchor{top:138vh}
+  .pro{height:auto!important}
+  .pro-st{height:auto!important;overflow:visible!important;padding-block:var(--sc-section) calc(var(--sc-section) + var(--bar-h))}
+  .rail{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 0;transform:none!important}
+  .rail-lead{grid-column:1/-1;padding:0 0 8px}
+  .step,.rail-end{padding-block:8px}
+  .step h3{font-size:clamp(36px,3.3vw,56px)}
+}
+</style>
+</head>
+<body>
+
+<nav class="task" aria-label="Main">
+  <a class="task-start" href="#top"><i aria-hidden="true"></i><span>Robin</span></a>
+  <div class="task-tabs">
+    <a href="#top" data-t="top">Home</a>
+    <a href="#exe" data-t="exe">Creator.exe</a>
+    <a href="#fluvow" data-t="fluvow">Fluvow</a>
+    <a href="#work" data-t="work">Work</a>
+    <a href="#process" data-t="process">Process</a>
+    <a href="#journey" data-t="journey">Journey</a>
+  </div>
+  <a class="task-cta" href="#contact">Work with me</a>
+</nav>
+
+<main>
+
+<!-- ACT 1 · wallpaper, then the badge window opens. pin, bespoke from scroll progress -->
+<section class="a1" id="top" data-sc-act="pin" data-sc-span="4.6" aria-label="Home">
+  <span class="anchor" id="exe" aria-hidden="true"></span>
+  <div data-sc-stage class="st1" id="st1">
+    <div class="plane" id="pPix"><canvas class="pix" id="pix" aria-hidden="true"></canvas></div>
+
+    <div class="plane" id="pName">
+      <h1 class="name disp"><span class="nm" id="nmL">Robin</span> <span class="nm" id="nmR">Ahmad</span></h1>
+    </div>
+
+    <div class="plane rig" id="pRig" aria-hidden="false">
+      <div class="desk" aria-hidden="true"></div>
+      <div class="sh sh-arm l" aria-hidden="true"></div><div class="sh sh-arm r" aria-hidden="true"></div>
+      <div class="dp dp-plan" aria-hidden="true"><img src="assets/role-planning.webp" alt="" width="860" height="413"></div>
+      <img class="me" src="assets/robin-desk.webp" alt="Robin Ahmad at his desk, typing on a laptop" width="1086" height="1386" fetchpriority="high">
+      <div class="lid" aria-hidden="true">
+        <img class="s-hi" src="assets/st-hi.svg" alt="" width="1024" height="1024">
+        <img class="s-play" src="assets/st-play.svg" alt="" width="1024" height="1024">
+        <img class="s-heart" src="assets/st-heart.svg" alt="" width="1024" height="1024">
+      </div>
+      <div class="fl fl-play" aria-hidden="true"><img class="float" src="assets/st-play.svg" alt="" width="1024" height="1024"></div>
+      <div class="fl fl-heart" aria-hidden="true"><img class="float" src="assets/st-heart.svg" alt="" width="1024" height="1024"></div>
+      <div class="dp dp-cam" aria-hidden="true"><img src="assets/role-content.webp" alt="" width="457" height="860"></div>
+      <div class="dp dp-phone" aria-hidden="true"><img src="assets/role-apps.webp" alt="" width="440" height="860"></div>
+      <div class="dp dp-pad" aria-hidden="true"><img src="assets/role-video.webp" alt="" width="860" height="285"></div>
+    </div>
+
+    <div class="plane" id="pNear" style="pointer-events:none">
+      <div class="bub" aria-hidden="true"><div class="float"><img src="assets/bubble.webp" alt="" width="560" height="492"></div></div>
+    </div>
+
+    <div class="intro" id="intro">
+      <p><strong>Creative builder and founder</strong>, based in Semarang. I turn rough ideas into content, brands and apps people use. <span class="intro-now">Now building Fluvow and Zafana Digital.</span></p>
+      <a class="btn" href="#contact">Work with me</a>
+    </div>
+
+    <div class="lan" id="lan">
+      <div class="lan-strap" id="lanStrap">
+        <img src="assets/lan-strap.webp" alt="" width="494" height="853">
+        <div class="lan-badge" id="lanBadge" aria-hidden="true">
+          <img src="assets/lan-badge.webp" alt="" width="494" height="760">
+          <span class="lan-win" id="lanWin"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exe" id="exeWin">
+      <div class="exe-frame" id="exeFrame"></div>
+      <div class="exe-body" id="exeBody">
+        <div class="exe-white" id="exeWhite"></div>
+        <div class="exe-content" id="exeContent">
+          <div class="ps-menu" aria-hidden="true"><i>Cr</i><span>File</span><span>Edit</span><span>Image</span><span>Layer</span><span>Select</span><span>Filter</span><span>View</span><span>Window</span><span>creator.psd · 100%</span></div>
+          <div class="exe-side">
+            <h2 class="h2">One person, six roles.</h2>
+            <p>From the first idea to launch day, I handle it myself. Pick one to see what it covers.</p>
+            <a class="exe-go" id="exeGo" href="#work">See the work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <div class="pp" id="pp" aria-hidden="true">
+              <img class="pp-head" src="assets/head-creator.webp" alt="" width="522" height="640" loading="lazy">
+              <div class="pp-lbl"><span>Properties</span><span id="ppL">Layer 1</span></div>
+              <b id="ppT">Video &amp; 3D animator</b><p id="ppD"></p><small id="ppS"></small>
+            </div>
+          </div>
+          <div class="ps-doc">
+            <div class="ps-tools" aria-hidden="true">
+              <i class="on"><svg viewBox="0 0 24 24"><path d="M5 3l13 7-6 1.5L9 18Z"/></svg></i>
+              <i><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4Z" stroke-dasharray="3 3"/></svg></i>
+              <i><svg viewBox="0 0 24 24"><path d="M12 5c5 0 8 2 8 4.5S16 14 12 14s-8-2-8-4.5S7 5 12 5Zm-5 7.5c-1 2-1 4 1 6.5"/></svg></i>
+              <i><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H6v-6Z"/><path d="M11 7l6 6"/></svg></i>
+              <i><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg></i>
+              <i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></i>
+              <i><svg viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7c-2.4 0-3.8-1-5-3l-2.6-4.4a1.5 1.5 0 0 1 2.6-1.6Z"/></svg></i>
+              <span class="ps-sw"></span>
+            </div>
+            <div class="ps-win">
+              <div class="ps-tab" aria-hidden="true"><b>roles.psd</b> @ 100% (Layer, RGB/8)</div>
+              <div class="ps-corner" aria-hidden="true"></div>
+              <div class="ps-rx" id="psRx" aria-hidden="true"><i class="ps-mk"></i></div>
+              <div class="ps-ry" id="psRy" aria-hidden="true"><i class="ps-mk"></i></div>
+              <svg class="ps-sp a" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+              <svg class="ps-sp b" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+              <svg class="ps-sp c" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+              <div class="deskarea" id="deskarea"></div>
+            </div>
+            <svg class="ps-burst" viewBox="0 0 200 200" aria-hidden="true"><path d="M98.1 10.4 L110.5 34.3 L134.7 18.5 L135.2 45.4 L163.0 37.1 L153.1 72.1 L189.2 67.7 L164.1 93.9 L187.4 114.3 L157.8 117.2 L181.2 142.0 L151.7 143.1 L152.9 175.4 L126.8 152.5 L123.1 192.6 L101.5 167.4 L81.5 189.4 L73.5 155.9 L44.2 175.4 L52.3 140.6 L20.2 140.1 L42.0 116.9 L12.1 109.4 L33.5 90.9 L14.4 67.9 L42.1 65.7 L27.4 35.3 L59.5 44.6 L56.5 14.7 L89.3 29.7Z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="5" stroke-linejoin="miter"/><text x="100" y="94" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="34" font-stretch="125%" fill="#0B0F2E">PICK</text><text x="100" y="128" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="34" font-stretch="125%" fill="#0B0F2E">ONE!</text></svg>
+          </div>
+          <ul class="sr-only" id="roles"></ul>
+        </div>
+        <div class="exe-bar-bg" id="exeBarBg"></div>
+        <div class="exe-title" id="exeTitle" aria-hidden="true">CREATOR.EXE</div>
+        <div class="exe-btns" id="exeBtns" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 2 · Fluvow. flow + in -->
+<section class="flu" id="fluvow" data-sc-act="flow" aria-labelledby="fluH">
+  <div class="sc-wrap">
+    <div class="flu-copy sc-stack" data-sc-in data-sc-stagger="70">
+      <p class="flu-logo"><svg viewBox="1681 -606 686 686" aria-hidden="true"><path fill="#002ED9" fill-rule="evenodd" d="M1924.5,-29.0 L1952.1,-17.4 L1975.1,-10.5 L2001.5,-5.3 L2028.4,-2.8 L2055.3,-3.1 L2079.2,-5.6 L2102.7,-10.4 L2128.4,-18.3 L2150.6,-27.5 L2174.3,-40.2 L2196.7,-55.3 L2215.1,-70.6 L2232.1,-87.6 L2249.2,-108.4 L2264.1,-130.9 L2275.4,-152.0 L2285.7,-176.9 L2292.6,-199.9 L2297.4,-223.4 L2300.2,-250.2 L2300.3,-277.2 L2297.5,-304.0 L2292.8,-327.5 L2284.9,-353.3 L2274.4,-378.1 L2263.0,-399.2 L2247.9,-421.5 L2232.6,-440.0 L2213.5,-458.9 L2194.9,-474.1 L2172.4,-489.0 L2151.3,-500.3 L2126.3,-510.6 L2103.4,-517.5 L2077.0,-522.8 L2053.1,-525.2 L2026.1,-525.2 L2002.3,-522.9 L1978.7,-518.5 L1952.8,-510.9 L1930.6,-502.0 L1906.7,-489.5 L1884.2,-474.7 L1863.3,-457.6 L1844.3,-438.5 L1829.1,-419.9 L1815.8,-400.0 L1802.9,-376.3 L1796.9,-362.6 L1791.6,-348.6 L1784.3,-322.6 L1781.3,-307.9 L1779.2,-293.1 L1777.6,-266.2 L1777.9,-251.2 L1779.1,-236.3 L1783.3,-209.6 L1790.3,-183.6 L1799.9,-158.4 L1747.6,-1.5 Z M2092.9,-132.4 L2096.9,-139.9 L2117.4,-236.5 L2124.2,-245.7 L2133.2,-244.7 L2137.4,-239.8 L2177.9,-163.8 L2179.2,-250.8 L2184.7,-258.1 L2190.4,-259.3 L2219.5,-246.4 L2221.9,-247.2 L2215.3,-301.8 L2197.0,-372.1 L2190.5,-308.0 L2188.4,-302.2 L2183.9,-298.9 L2177.2,-299.2 L2170.2,-303.7 L2112.1,-354.8 L2110.5,-284.2 L2103.8,-278.8 L2098.0,-278.8 L2091.6,-282.1 L2043.6,-319.9 L2023.9,-235.7 L2020.5,-229.5 L2015.4,-226.5 L2004.2,-231.4 L1932.7,-299.1 L1898.9,-237.3 L1889.9,-226.7 L1883.8,-226.6 L1877.4,-231.8 L1862.1,-264.8 L1859.6,-265.3 L1860.9,-234.4 L1873.0,-164.9 L1879.1,-166.1 L1915.7,-212.0 L1919.7,-214.8 L1925.6,-214.8 L1936.2,-203.8 L1983.0,-137.4 L2024.8,-205.9 L2032.6,-215.2 L2037.8,-215.1 L2045.3,-210.0 Z"/></svg>Fluvow</p>
+      <h2 class="h2" id="fluH">You know English, but freeze when you speak?</h2>
+      <p class="sc-lede">Fluvow is a speaking buddy for Indonesians learning English. I built the concept, the curriculum, the wireframes, the brand and the content engine myself.</p>
+      <p class="flu-cta"><a class="btn" href="https://fluvow.com" target="_blank" rel="noopener">Try it at fluvow.com</a><a class="btn btn--ghost" href="https://app.fluvow.com/" target="_blank" rel="noopener">Open the app</a></p>
+    </div>
+  </div>
+  <div class="fx" id="fx" role="group" aria-roledescription="carousel" aria-label="Screens from the Fluvow app">
+    <div class="fx-strip" id="fxStrip" aria-hidden="true"></div>
+    <div class="fx-ph">
+      <div class="fx-fr"><div class="fx-scr"><div class="fx-in" id="fxIn"><img src="assets/flu/home.webp" alt="" width="585" height="1332"></div><span class="fx-isl" aria-hidden="true"></span></div></div>
+      <div class="fx-chip fx-a" id="fxA" aria-hidden="true"><b>21 days</b><span>A plan built around your interview date</span></div>
+      <div class="fx-chip fx-b" id="fxB" aria-hidden="true"><b>10 min</b><span>A day is enough to keep going</span></div>
+      <img class="fx-mic float" src="assets/mic.webp" alt="" width="275" height="560" loading="lazy" aria-hidden="true">
+      <img class="fx-head" src="assets/head-fluvow.webp" alt="" width="496" height="640" loading="lazy" aria-hidden="true">
+    </div>
+  </div>
+  <div class="fx-ctl">
+    <button class="fx-btn" id="fxPrev" type="button" aria-label="Previous screen" aria-controls="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4-6-6 6-6Z"/></svg></button>
+    <span class="fx-name" id="fxName" aria-live="off">Home</span>
+    <button class="fx-btn" id="fxPlay" type="button" aria-label="Pause the slideshow" aria-pressed="false" aria-controls="fx"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></button>
+    <button class="fx-btn" id="fxNext" type="button" aria-label="Next screen" aria-controls="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4.6 16 12l-7.4 7.4-1.4-1.4 6-6-6-6Z"/></svg></button>
+  </div>
+</section>
+
+<!-- ACT 3 · the work folder. pin: the folder opens, the camera dives through five folders -->
+<section class="wk on-blue" id="work" data-sc-act="pin" data-sc-span="7" aria-labelledby="wkH">
+  <div data-sc-stage class="wk-st" id="wkSt">
+    <div id="wkRings" aria-hidden="true"></div>
+
+    <div class="wk-pl" data-i="0" style="z-index:20" role="group" aria-labelledby="wkN0">
+      <div class="wk-t"><h3 class="wk-n" id="wkN0">Video &amp; 3D animation</h3><p>Tight cuts, clean captions, sound design and 3D animation that carry people to the last second.</p></div>
+      <figure class="wp p-gt3" data-kind="video" data-full="assets/work/gt3.mp4" data-poster="assets/work/gt3-poster.webp" data-t="Porsche 911 GT3 · 3D animation" data-c="A 3D animation of a Porsche 911 GT3: a spotlit reveal in the dark that turns into a clean spec poster.">
+        <div class="wp-bar" aria-hidden="true"><span>Porsche 911 GT3 · 3D</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><video class="wp-m" muted loop playsinline preload="none" data-src="assets/work/gt3-prev.mp4" data-poster="assets/work/gt3-poster.webp"></video><span class="wp-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5Z"/></svg>Sound on</span></div>
+        <button class="wp-open" type="button" aria-label="Open the Porsche 911 GT3 3D animation with sound"></button>
+      </figure>
+      <figure class="wp p-ecl" data-kind="video" data-full="assets/work/eclipse.mp4" data-poster="assets/work/eclipse-poster.webp" data-t="Eclipse · talking-head short" data-c="A talking-head short in the Eclipse style: bold type, cut-out objects and captions that land on the beat.">
+        <div class="wp-bar" aria-hidden="true"><span>Eclipse · short</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><video class="wp-m" muted loop playsinline preload="none" data-src="assets/work/eclipse-prev.mp4" data-poster="assets/work/eclipse-poster.webp"></video><span class="wp-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5Z"/></svg>Sound on</span></div>
+        <button class="wp-open" type="button" aria-label="Open the Eclipse talking-head short with sound"></button>
+      </figure>
+      <figure class="wp p-lbx" data-kind="video" data-full="assets/work/lightbox.mp4" data-poster="assets/work/lightbox-poster.webp" data-t="Lightbox · talking-head short" data-c="A talking-head short in the Lightbox style: big words behind the speaker, a clean grey studio and cards that pop in on cue.">
+        <div class="wp-bar" aria-hidden="true"><span>Lightbox · short</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><video class="wp-m" muted loop playsinline preload="none" data-src="assets/work/lightbox-prev.mp4" data-poster="assets/work/lightbox-poster.webp"></video><span class="wp-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5Z"/></svg>Sound on</span></div>
+        <button class="wp-open" type="button" aria-label="Open the Lightbox talking-head short with sound"></button>
+      </figure>
+      <figure class="wp p-jaw" data-kind="video" data-full="assets/work/jawa.mp4" data-poster="assets/work/jawa-poster.webp" data-t="Trisatya Arsitek · motion ad" data-c="A motion ad for Trisatya Arsitek, a design and build studio. Written in Javanese, with bold type over real site footage.">
+        <div class="wp-bar" aria-hidden="true"><span>Trisatya Arsitek · ad</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><video class="wp-m" muted loop playsinline preload="none" data-src="assets/work/jawa-prev.mp4" data-poster="assets/work/jawa-poster.webp"></video><span class="wp-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5Z"/></svg>Sound on</span></div>
+        <button class="wp-open" type="button" aria-label="Open the Trisatya Arsitek motion ad with sound"></button>
+      </figure>
+    </div>
+
+    <div class="wk-pl" data-i="1" style="z-index:19" role="group" aria-labelledby="wkN1">
+      <div class="wk-t"><h3 class="wk-n" id="wkN1">Content</h3><p>Reels and carousels for Fluvow, planned around what learners actually struggle with.</p></div>
+      <figure class="wp p-car" data-kind="img" data-full="assets/work/fluvow-carousel.webp" data-t="Fluvow · carousel" data-c="A Fluvow carousel on Indonesian words with no direct translation, like mager, baper and sungkan, plus the English people actually say.">
+        <div class="wp-bar" aria-hidden="true"><span>Fluvow · Mager, baper, sungkan</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/fluvow-carousel-t.webp" alt="Six carousel slides about Indonesian words like mager, baper and sungkan" width="640" height="530"></div>
+        <button class="wp-open" type="button" aria-label="Open the Fluvow carousel full size"></button>
+      </figure>
+      <figure class="wp p-reel" data-kind="video" data-full="assets/work/reel.mp4" data-poster="assets/work/reel-poster.webp" data-t="Fluvow · classroom reel" data-c="A Fluvow reel set in a cartoon classroom: everyday objects, and the English word people actually use for each one.">
+        <div class="wp-bar" aria-hidden="true"><span>Fluvow · reel</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><video class="wp-m" muted loop playsinline preload="none" data-src="assets/work/reel-prev.mp4" data-poster="assets/work/reel-poster.webp"></video><span class="wp-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5Z"/></svg>Sound on</span></div>
+        <button class="wp-open" type="button" aria-label="Open the Fluvow classroom reel with sound"></button>
+      </figure>
+    </div>
+
+    <div class="wk-pl" data-i="2" style="z-index:18" role="group" aria-labelledby="wkN2">
+      <div class="wk-t"><h3 class="wk-n" id="wkN2">Design &amp; 3D</h3><p>Posters, carousels, packaging and 3D characters for brands, schools and products.</p></div>
+      <figure class="wp p-kat" data-kind="img" data-full="assets/work/kataliseo.webp" data-t="KataliSEO · thumbnail" data-c="YouTube thumbnail for the KataliSEO product demo.">
+        <div class="wp-bar" aria-hidden="true"><span>KataliSEO · thumbnail</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/kataliseo-t.webp" alt="KataliSEO demo thumbnail" width="560" height="315"></div>
+        <button class="wp-open" type="button" aria-label="Open the KataliSEO thumbnail full size"></button>
+      </figure>
+      <figure class="wp p-pmb" data-kind="img" data-full="assets/work/pmb.webp" data-t="STIKES Kesdam · admissions poster" data-c="Admissions poster for STIKES Kesdam IV/Diponegoro, PMB 2027.">
+        <div class="wp-bar" aria-hidden="true"><span>STIKES · PMB 2027</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/pmb-t.webp" alt="STIKES Kesdam PMB 2027 admissions poster" width="420" height="596"></div>
+        <button class="wp-open" type="button" aria-label="Open the STIKES admissions poster full size"></button>
+      </figure>
+      <figure class="wp p-stk" data-kind="img" data-full="assets/work/stikes-carousel.webp" data-t="STIKES Kesdam · carousel" data-c="An eight-slide Instagram carousel for STIKES Kesdam comparing nurses and physiotherapists.">
+        <div class="wp-bar" aria-hidden="true"><span>STIKES · Perawat vs Fisioterapis</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/stikes-carousel-t.webp" alt="Eight carousel slides comparing nurses and physiotherapists" width="640" height="399"></div>
+        <button class="wp-open" type="button" aria-label="Open the STIKES carousel full size"></button>
+      </figure>
+      <figure class="wp p-rgh" data-kind="img" data-full="assets/work/righinal-poster.webp" data-t="Righinal · product poster" data-c="A product poster for Righinal tuna floss: the pack, the floss and its fresh ingredients on a dark wooden table.">
+        <div class="wp-bar" aria-hidden="true"><span>Righinal · poster</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/righinal-poster-t.webp" alt="Righinal Abon Tuna pack beside a bowl of tuna floss, chili, shallot and fresh tuna" width="420" height="525"></div>
+        <button class="wp-open" type="button" aria-label="Open the Righinal product poster full size"></button>
+      </figure>
+      <figure class="wp p-3dr" data-kind="img" data-full="assets/work/3d-robin.webp" data-t="Robin · 3D character" data-c="A 3D character of me in a blue beanie covered in pins, made for my own brand.">
+        <div class="wp-bar" aria-hidden="true"><span>Robin · 3D character</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/3d-robin-t.webp" alt="A 3D character of Robin in a blue knit beanie with pins and a cream turtleneck" width="440" height="440"></div>
+        <button class="wp-open" type="button" aria-label="Open the Robin 3D character full size"></button>
+      </figure>
+      <figure class="wp p-3dl" data-kind="img" data-full="assets/work/3d-lily.webp" data-t="Lily · 3D character" data-c="A 3D character of Lily in a maroon beanie and hijab with pins.">
+        <div class="wp-bar" aria-hidden="true"><span>Lily · 3D character</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/3d-lily-t.webp" alt="A 3D character of Lily in a maroon knit beanie and hijab with pins and a cream turtleneck" width="440" height="440"></div>
+        <button class="wp-open" type="button" aria-label="Open the Lily 3D character full size"></button>
+      </figure>
+    </div>
+
+    <div class="wk-pl" data-i="3" style="z-index:17" role="group" aria-labelledby="wkN3">
+      <div class="wk-t"><h3 class="wk-n" id="wkN3">Writing &amp; planning</h3><p>Research first, then scripts and plans that sound like a real person and that someone can say yes to.</p></div>
+      <figure class="wp p-scr" data-kind="doc" data-t="Fluvow · sample reel script" data-c="A sample reel script for Fluvow: timing, what's on screen and the voice-over, side by side.">
+        <div class="wp-bar" aria-hidden="true"><span>reel-script_mager.docx</span><i></i><i></i><i></i></div>
+        <div class="wp-mw"><div class="sd">
+          <div class="sd-hd"><b>Fluvow · Reel script</b><span>Sample</span></div>
+          <h4>“Mager”, bahasa Inggrisnya apa?</h4>
+          <div class="sd-meta"><span>Reel 9:16</span><span>25 seconds</span><span>Goal: saves and comments</span></div>
+          <table>
+            <thead><tr><th>Time</th><th>On screen</th><th>Voice-over</th></tr></thead>
+            <tbody>
+              <tr><td>0:00</td><td>Robin slumped on the sofa, phone over his face. Big text: MAGER = ?</td><td>“Kamu pasti sering mager. Tapi bahasa Inggrisnya apa, hayo?”</td></tr>
+              <tr><td>0:04</td><td>“I’m lazy” pops up, then gets crossed out.</td><td>“Jawab ‘I’m lazy’? Nggak salah, tapi kedengarannya kayak ngatain diri sendiri.”</td></tr>
+              <tr><td>0:09</td><td>A card flips over: I can’t be bothered.</td><td>“Yang lebih natural: I can’t be bothered. Lagi males aja, bukan pemalas.”</td></tr>
+              <tr><td>0:15</td><td>Example sentence, key words in lime.</td><td>“I can’t be bothered to cook. Let’s just order food.”</td></tr>
+              <tr><td>0:20</td><td>Robin to camera, Fluvow sticker in the corner.</td><td>“Kata apa lagi yang susah kamu terjemahin? Tulis di komentar.”</td></tr>
+            </tbody>
+          </table>
+        </div></div>
+        <button class="wp-open" type="button" aria-label="Open the sample reel script"></button>
+      </figure>
+      <p class="wk-note n-scr" aria-hidden="true">The hook lands in the first three seconds.</p>
+      <figure class="wp p-yn" data-kind="tall" data-full="assets/work/yunoor.webp" data-t="Ideas for YuNoor · pitch" data-c="A one-page pitch for a YouTube creator: five content ideas, a step-by-step plan and honest promises.">
+        <div class="wp-bar" aria-hidden="true"><span>ideas-for-yunoor.pdf</span><i></i><i></i><i></i></div>
+        <div class="wp-mw yn-mw"><img class="yn-pan" data-src="assets/work/yunoor-t.webp" alt="A one-page pitch titled 5 little ideas for your channel" width="440" height="2337"></div>
+        <button class="wp-open" type="button" aria-label="Open the Ideas for YuNoor pitch full size"></button>
+      </figure>
+      <p class="wk-note n-yn" aria-hidden="true">Five ideas, one plan, honest promises.</p>
+    </div>
+
+    <div class="wk-pl" data-i="4" style="z-index:16" role="group" aria-labelledby="wkN4">
+      <div class="wk-t"><h3 class="wk-n" id="wkN4">Apps &amp; websites</h3><p>From a rough idea to a product people can open and use.</p><a class="btn" href="https://app.fluvow.com/" target="_blank" rel="noopener">Open app.fluvow.com</a></div>
+      <figure class="wp wp--ph p-app" data-kind="phone" data-full="assets/work/fluvow-app.webp" data-href="https://app.fluvow.com/" data-t="Fluvow · web app" data-c="The Fluvow web app, live at app.fluvow.com.">
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/fluvow-app-t.webp" alt="The Fluvow app welcome screen" width="360" height="779"></div>
+        <button class="wp-open" type="button" aria-label="Open the Fluvow app screen larger"></button>
+        <span class="wp-tag" aria-hidden="true">Fluvow web app</span>
+      </figure>
+      <figure class="wp wp--ph p-rb" data-kind="phone" data-full="assets/work/reboot.webp" data-t="Reboot 26 · personal tracker" data-c="Reboot 26, a personal tracker I built for training, diet, skincare and daily habits. The home screen draws a body that changes with your own logs. It runs locally, so there is no public link.">
+        <div class="wp-mw"><img class="wp-m" data-src="assets/work/reboot-t.webp" alt="The Reboot 26 home screen: a drawn body with progress labels, current weight and total runs" width="360" height="779"></div>
+        <button class="wp-open" type="button" aria-label="Open the Reboot 26 home screen larger"></button>
+        <span class="wp-tag" aria-hidden="true">Reboot 26 · tracker</span>
+      </figure>
+    </div>
+
+    <div class="wk-in" id="wkIn">
+      <h2 class="h2" id="wkH">Selected work.</h2>
+      <p>Five folders of real projects. Open any piece to see it full size.</p>
+    </div>
+    <div class="fd" id="fd" aria-hidden="true">
+      <svg class="fd-back" viewBox="0 0 130 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fdG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63D12A"/><stop offset=".55" stop-color="#46B517"/><stop offset="1" stop-color="#2E8C0B"/></linearGradient>
+        </defs>
+        <path fill="url(#fdG)" d="M0 11Q0 4 7 4H37C42 4 44 5.4 46.6 8.2C49.2 11 51 12 56 12H123Q130 12 130 19V92Q130 100 122 100H8Q0 100 0 92Z"/>
+        <path fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".5" d="M.6 11Q.6 4.6 7 4.6H37C42 4.6 43.8 5.9 46.2 8.6C48.8 11.4 50.8 12.6 56 12.6H123Q129.4 12.6 129.4 19"/>
+      </svg>
+      <img class="fd-pp a" src="assets/work/kataliseo-t.webp" alt="" width="560" height="315" loading="lazy">
+      <img class="fd-pp b" src="assets/work/pmb-t.webp" alt="" width="420" height="596" loading="lazy">
+      <img class="fd-pp c" src="assets/work/fluvow-carousel-t.webp" alt="" width="640" height="530" loading="lazy">
+      <div class="fd-front" id="fdFront"><p class="fd-lab"><b>R</b>obin<br><b>A</b>hmad<br><b>P</b>ortfolio</p><i class="fd-chk"></i></div>
+    </div>
+
+    <div class="wk-bar" id="wkBar">
+      <span class="wk-path" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5Z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="1.8"/></svg>Robin / Work</span>
+      <div class="wk-tabs" id="wkTabs" aria-label="Work folders">
+        <button type="button" data-j="0">Video &amp; 3D animation</button><button type="button" data-j="1">Content</button><button type="button" data-j="2">Design &amp; 3D</button><button type="button" data-j="3">Writing &amp; planning</button><button type="button" data-j="4">Apps &amp; websites</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="vw" id="vw" aria-labelledby="vwT">
+  <div class="vw-bar"><span id="vwT"></span><button class="vw-x" id="vwX" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div class="vw-b" id="vwB"></div>
+  <div class="vw-f"><p id="vwC"></p><a class="btn" id="vwL" href="#" target="_blank" rel="noopener" hidden>Open the app</a></div>
+</dialog>
+
+<!-- ACT 4 · process. pan -->
+<section class="pro on-blue" id="process" data-sc-act="pan" data-sc-span="3.2" aria-labelledby="proH">
+  <div data-sc-stage class="pro-st">
+    <div class="rail" data-sc-pan="0.04" id="rail">
+      <div class="rail-lead">
+        <img class="pro-head" src="assets/head-process.webp" alt="" width="525" height="640" loading="lazy">
+        <h2 class="h2" id="proH">From idea to screen.</h2>
+        <p>The same flow for every piece of content, from research to release.</p>
+      </div>
+      <article class="step"><img src="assets/st-sparkle.svg" alt="" width="64" height="64"><h3>Research</h3><p>Find angles that already work, study reference accounts and turn it all into a brief.</p><small><span>My edge</span>Deep research, never guesswork.</small></article>
+      <article class="step"><img src="assets/st-window.svg" alt="" width="64" height="64"><h3>Script</h3><p>Hook, body, call to action. Written in the brand's own voice.</p><small><span>My edge</span>Scripts that sound like a real, specific person.</small></article>
+      <article class="step"><img src="assets/st-clapper.svg" alt="" width="64" height="64"><h3>Visuals</h3><p>Characters, sets and assets that stay consistent from one video to the next.</p><small><span>My edge</span>Fresh ideas that still look like the brand.</small></article>
+      <article class="step"><img src="assets/st-rec.svg" alt="" width="64" height="64"><h3>Voice</h3><p>Voice-overs and sound effects that sound natural.</p><small><span>My edge</span>An ear for natural delivery and timing.</small></article>
+      <article class="step"><img src="assets/st-cursor.svg" alt="" width="64" height="64"><h3>Motion</h3><p>Editing and animation with rhythm, so every cut lands on the beat.</p><small><span>My edge</span>Patience for detail, frame by frame.</small></article>
+      <article class="step"><img src="assets/st-heart.svg" alt="" width="64" height="64"><h3>Publish</h3><p>Schedule it, post it, see what landed.</p><small><span>My edge</span>An honest read of what landed, and why.</small></article>
+      <div class="rail-end"><p>Then repeat what works.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 5 · the road so far. flow: the route draws itself and Robin's head rides it -->
+<section class="jal" id="journey" data-sc-act="flow" aria-labelledby="jalH">
+  <div class="sc-wrap">
+    <h2 class="h2" id="jalH" data-sc-in>The road so far.</h2>
+    <div class="jal-g">
+      <div class="trk"><svg viewBox="0 0 1000 700" id="trksvg" aria-hidden="true"></svg></div>
+      <ol class="ms" id="ms"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 6 · the dialog. pin + pointer. last element on the page -->
+<section class="end on-blue" id="contact" data-sc-act="pin" data-sc-span="1.2" aria-labelledby="endH">
+  <div data-sc-stage class="end-st">
+    <div class="end-fx" id="endFx" aria-hidden="true">
+      <div class="mq mq-a"><div class="mq-t"><span>Let's make something that moves</span><i class="mq-s"></i><span>Let's make something that moves</span><i class="mq-s"></i><span>Let's make something that moves</span><i class="mq-s"></i><span>Let's make something that moves</span><i class="mq-s"></i></div></div>
+      <div class="mq mq-b"><div class="mq-t"><span>Video</span><i class="mq-s"></i><span>3D</span><i class="mq-s"></i><span>Design</span><i class="mq-s"></i><span>Content</span><i class="mq-s"></i><span>Marketing</span><i class="mq-s"></i><span>Apps</span><i class="mq-s"></i><span>Video</span><i class="mq-s"></i><span>3D</span><i class="mq-s"></i><span>Design</span><i class="mq-s"></i><span>Content</span><i class="mq-s"></i><span>Marketing</span><i class="mq-s"></i><span>Apps</span><i class="mq-s"></i></div></div>
+      <img class="flt f-play" src="assets/st-play.svg" alt="" width="64" height="64" loading="lazy">
+      <img class="flt f-heart" src="assets/st-heart.svg" alt="" width="64" height="64" loading="lazy">
+      <img class="flt f-rec" src="assets/st-rec.svg" alt="" width="64" height="64" loading="lazy">
+      <img class="flt f-clap" src="assets/st-clapper.svg" alt="" width="64" height="64" loading="lazy">
+      <img class="flt f-cur" src="assets/st-cursor.svg" alt="" width="64" height="64" loading="lazy">
+    </div>
+    <div class="dlg-in" id="dlgIn"><div class="dlg" data-sc-tilt="4">
+      <div class="dlg-bar"><span>work-with-me.exe</span><span class="dlg-btns-ico" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="dlg-body">
+        <h2 class="disp" id="endH">Let's make something that moves.</h2>
+        <p>Looking for a creative partner for a campaign, a brand or a whole product? Tell me what you have in mind, even if it is only half an idea.</p>
+        <div class="dlg-act">
+          <a class="btn" href="https://www.linkedin.com/company/fluvow" target="_blank" rel="noopener" data-sc-magnet="0.22">Say hi on LinkedIn</a>
+          <a class="btn btn--ghost" href="https://fluvow.com" target="_blank" rel="noopener">fluvow.com</a>
+        </div>
+      </div>
+      <img class="dlg-hi" src="assets/head-contact.webp" alt="" width="541" height="640" loading="lazy">
+      <img class="dlg-spark" src="assets/st-sparkle.svg" alt="" width="64" height="64" loading="lazy">
+    </div></div>
+    <footer class="foot"><span>Robin Ahmad · Based in Semarang, Indonesia</span><span>Fluvow · Zafana Digital · KataliSEO</span></footer>
+  </div>
+</section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sm = t => t * t * (3 - 2 * t);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const back = t => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+/* ---------------- data (from Robin's own documents) ---------------- */
+const ROLES = [
+  ['role-video', 'Video & 3D animator', 'Short videos and 3D animation that hold attention from the first second, with tight cuts, clean captions, sound design and moving products.', 'Reels · Explainers · 3D animation', -3],
+  ['role-content', 'Content', 'Strategy and production for Instagram, TikTok, Threads and YouTube, built around what the audience actually needs.', 'Strategy · Production · Publishing', 2],
+  ['role-design', 'Design & 3D', 'Visuals for whatever a brand needs, on screen, in print or in 3D.', 'Brand identity · Posters · 3D characters · UI/UX', 4],
+  ['role-marketing', 'Digital marketing', 'Campaigns that put a brand in front of the right people, then an honest look at what actually worked.', 'Campaigns · Social media growth · SEO', -3],
+  ['role-planning', 'Writing & planning', 'Research first, then scripts, copy and plans that sound like a real person and give every post a reason to exist.', 'Scripts · Captions · Content calendars · Briefs', -4],
+  ['role-apps', 'Apps & websites', 'From a rough idea to something people can use. Fluvow started as a classroom problem and became a working app.', 'Product concept · Wireframes · Websites', 3]
+];
+const DIM = { 'role-video': [860, 285], 'role-content': [457, 860], 'role-design': [860, 303], 'role-marketing': [860, 598], 'role-planning': [860, 413], 'role-apps': [440, 860] };
+const deskarea = $('#deskarea');
+const SEL = '<span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i>' + '<b></b>'.repeat(8) + '</span>';
+deskarea.innerHTML = ROLES.map((r, i) => `<button class="ico" type="button" data-k="${i}" aria-pressed="false"><span class="obj"><img src="assets/${r[0]}.webp" alt="" width="${DIM[r[0]][0]}" height="${DIM[r[0]][1]}">${SEL}</span><span class="lb">${r[1]}</span></button>`).join('');
+$('#roles').innerHTML = ROLES.map(r => `<li>${r[1]}: ${r[2]} ${r[3]}.</li>`).join('');
+const icos = $$('.ico');
+let sel = -1, pinnedAt = -1e9, lastLanded = -2;
+const select = k => {
+  if (k === sel || k < 0) return; sel = k;
+  icos.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  $('#ppT').textContent = ROLES[k][1]; $('#ppD').textContent = ROLES[k][2]; $('#ppS').textContent = ROLES[k][3]; $('#ppL').textContent = `Layer ${k + 1}`;
+};
+const pick = i => { pinnedAt = performance.now(); select(i); };
+icos.forEach((b, i) => {
+  b.addEventListener('click', () => pick(i));
+  b.addEventListener('focus', () => pick(i));
+  if (FINE) b.addEventListener('pointerenter', () => pick(i));
+});
+select(0);
+
+/* rulers: numbers every 100px of canvas, and a marker that follows the pointer */
+const psRx = $('#psRx'), psRy = $('#psRy'), mkX = psRx.querySelector('.ps-mk'), mkY = psRy.querySelector('.ps-mk');
+const rulers = () => {
+  psRx.querySelectorAll('span').forEach(n => n.remove()); psRy.querySelectorAll('span').forEach(n => n.remove());
+  for (let x = 0; x < deskarea.offsetWidth - 20; x += 100) psRx.insertAdjacentHTML('beforeend', `<span style="left:${x}px">${x}</span>`);
+  for (let y = 100; y < deskarea.offsetHeight - 20; y += 100) psRy.insertAdjacentHTML('beforeend', `<span style="top:${y}px">${y}</span>`);
+};
+if (FINE) {
+  deskarea.addEventListener('pointermove', e => {
+    const r = deskarea.getBoundingClientRect();
+    mkX.style.transform = `translate3d(${(e.clientX - r.left).toFixed(1)}px,0,0)`;
+    mkY.style.transform = `translate3d(0,${(e.clientY - r.top).toFixed(1)}px,0)`;
+    mkX.style.opacity = mkY.style.opacity = 1;
+  });
+  deskarea.addEventListener('pointerleave', () => { mkX.style.opacity = mkY.style.opacity = 0; });
+}
+
+
+/* ---------------- geometry ---------------- */
+const a1 = $('#top'), st1 = $('#st1');
+const pPix = $('#pPix'), pName = $('#pName'), pRig = $('#pRig'), pNear = $('#pNear');
+const nmL = $('#nmL'), nmR = $('#nmR'), intro = $('#intro');
+const lan = $('#lan'), lanStrap = $('#lanStrap'), lanBadge = $('#lanBadge'), lanWin = $('#lanWin');
+const exe = $('#exeWin'), exeFrame = $('#exeFrame'), exeBody = $('#exeBody'), exeWhite = $('#exeWhite'), exeContent = $('#exeContent');
+const exeBarBg = $('#exeBarBg'), exeTitle = $('#exeTitle'), exeBtns = $('#exeBtns');
+const A = .14, B = .36;   /* beat a: wallpaper leans in. beat b: window grows. beat c: objects drop */
+let vw = innerWidth, vh = innerHeight, a1Top = 0, a1H = 1, barH = 56, btnsW = 100;
+const measure = () => {
+  vw = innerWidth; vh = innerHeight;
+  const r = a1.getBoundingClientRect(); a1Top = r.top + scrollY; a1H = r.height;
+  barH = $('.task').getBoundingClientRect().height;
+  btnsW = exeBtns.offsetWidth;
+  const w = wk.getBoundingClientRect(); wkTop = w.top + scrollY; wkH = w.height;
+  sizePix(); rulers();
+};
+const p1 = () => clamp((scrollY - a1Top) / Math.max(a1H - vh, 1));
+
+/* ---------------- pixel wallpaper ---------------- */
+const cv = $('#pix'), cx = cv.getContext('2d');
+let cell = 34, cols = 0, rows = 0, tiles = [], heat = new Map(), dpr = 1, pixDirty = true;
+const rnd = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+function sizePix() {
+  const r = st1.getBoundingClientRect();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  cell = r.width < 760 ? 26 : r.width < 1200 ? 30 : 34;
+  cols = Math.ceil(r.width / cell); rows = Math.ceil(r.height / cell);
+  /* clear zones: never put a tile under copy */
+  const pad = cell * .6, zones = [nmL, nmR, intro].map(el => { const b = el.getBoundingClientRect(); return [b.left - r.left - pad, b.top - r.top - pad, b.right - r.left + pad, b.bottom - r.top + pad]; });
+  tiles = [];
+  for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
+    const nx = (x + .5) / cols, ny = (y + .5) / rows;
+    const e = Math.pow((nx - .5) / .5, 2) * 1.05 + Math.pow((ny - .5) / .62, 2) * .55;
+    const v = e + rnd(x, y) * .5 - (r.width < 760 ? .02 : 0);
+    if (v < 1.02) continue;
+    const px = x * cell, py = y * cell;
+    if (zones.some(z => px + cell > z[0] && px < z[2] && py + cell > z[1] && py < z[3])) continue;
+    const k = rnd(y + 7, x + 3);
+    tiles.push({ x, y, c: k < .06 ? '#FF3DA5' : k < .17 ? '#B6FF3B' : k < .42 ? '#7F98FF' : '#1F4BFF', f: 0 });
+  }
+  pixDirty = true;
+}
+function drawPix() {
+  const w = cv.width, h = cv.height, c = cell * dpr;
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, w, h);
+  cx.fillStyle = 'rgba(31,75,255,.075)';
+  for (let x = 0; x <= cols; x++) cx.fillRect(Math.round(x * c), 0, Math.max(1, dpr), h);
+  for (let y = 0; y <= rows; y++) cx.fillRect(0, Math.round(y * c), w, Math.max(1, dpr));
+  const g = Math.max(1, Math.round(1.5 * dpr));
+  for (const t of tiles) {
+    cx.fillStyle = t.f > .02 ? (t.f > .5 ? '#B6FF3B' : '#FF3DA5') : t.c;
+    cx.fillRect(t.x * c + g, t.y * c + g, c - 2 * g, c - 2 * g);
+  }
+  for (const [key, v] of heat) {
+    const x = key % 1000, y = (key / 1000) | 0;
+    cx.globalAlpha = Math.min(1, v * 1.4);
+    cx.fillStyle = v > .55 ? '#B6FF3B' : '#1F4BFF';
+    const s = (c - 2 * g) * (.55 + .45 * v), o = (c - s) / 2;
+    cx.fillRect(x * c + o, y * c + o, s, s);
+    cx.globalAlpha = 1;
+  }
+}
+let ptr = null;
+if (FINE && !RM) st1.addEventListener('pointermove', e => {
+  const r = st1.getBoundingClientRect();
+  ptr = { x: e.clientX - r.left, y: e.clientY - r.top, nx: e.clientX / vw - .5, ny: e.clientY / vh - .5 };
+  const cxl = Math.floor(ptr.x / cell), cyl = Math.floor(ptr.y / cell);
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    const k = (cyl + dy) * 1000 + (cxl + dx); const d = Math.abs(dx) + Math.abs(dy);
+    heat.set(k, Math.max(heat.get(k) || 0, d === 0 ? 1 : d === 1 ? .7 : .45));
+  }
+});
+
+/* on touch screens the pixel wall answers the finger the way it answers a cursor */
+if (!FINE && !RM) {
+  const heatAt = (x, y, rad) => {
+    const r = st1.getBoundingClientRect(), cxl = Math.floor((x - r.left) / cell), cyl = Math.floor((y - r.top) / cell);
+    for (let dx = -rad; dx <= rad; dx++) for (let dy = -rad; dy <= rad; dy++) {
+      const d = Math.abs(dx) + Math.abs(dy); if (d > rad + 1) continue;
+      const k = (cyl + dy) * 1000 + (cxl + dx);
+      heat.set(k, Math.max(heat.get(k) || 0, d === 0 ? 1 : Math.max(.35, 1 - d * .26)));
+    }
+  };
+  st1.addEventListener('touchstart', e => { for (const t of e.changedTouches) heatAt(t.clientX, t.clientY, 2); }, { passive: true });
+  st1.addEventListener('touchmove', e => { for (const t of e.changedTouches) heatAt(t.clientX, t.clientY, 1); }, { passive: true });
+}
+
+/* ---------------- lanyard: two-joint pendulum ---------------- */
+let t1 = RM ? 0 : .26, w1 = 0, t2 = RM ? 0 : -.18, w2 = 0, acc1 = 0, drag = false, moved = 0, dragPrev = 0, dragT = 0;
+let pivot = { x: 0, y: 0 };
+lanBadge.addEventListener('pointerdown', e => {
+  if (RM) return;
+  drag = true; moved = 0; dragT = performance.now(); dragPrev = t1;
+  lanBadge.setPointerCapture(e.pointerId);
+  const r = lan.getBoundingClientRect(); pivot = { x: r.left + r.width * .531, y: r.top };
+});
+lanBadge.addEventListener('pointermove', e => {
+  if (!drag) return;
+  moved += Math.abs(e.movementX) + Math.abs(e.movementY);
+  const n = clamp(-Math.atan2(e.clientX - pivot.x, e.clientY - pivot.y), -.95, .95);
+  const now = performance.now(), dt = Math.max((now - dragT) / 1000, 1 / 120);
+  w1 = clamp((n - dragPrev) / dt, -9, 9); dragPrev = n; dragT = now; t1 = n;
+});
+const endDrag = () => { drag = false; };
+lanBadge.addEventListener('pointerup', endDrag); lanBadge.addEventListener('pointercancel', endDrag);
+/* opening plays the whole peak and lands on the settled desk; from the keyboard, focus follows */
+const openExe = kb => {
+  scrollTo({ top: a1Top + .86 * (a1H - vh), behavior: RM ? 'auto' : 'smooth' });
+  if (!kb) return;
+  let done = false; const go = () => { if (done) return; done = true; icos[0].focus({ preventScroll: true }); };
+  if ('onscrollend' in window) addEventListener('scrollend', go, { once: true });
+  setTimeout(go, 1600);
+};
+if (FINE && !RM) addEventListener('pointermove', e => { if (!drag && scrollY < a1Top + a1H) w1 += e.movementX * .0007; }, { passive: true });
+
+/* ---------------- the frame ---------------- */
+let ptrS = { x: 0, y: 0 }, last = performance.now(), lastTwinkle = 0, wasOpen = false;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+  const p = p1(), inA1 = scrollY < a1Top + a1H;
+  if (inA1) {
+    const ea = RM ? 0 : sm(clamp(p / A));
+    const eb = clamp((p - A) / (B - A)), ebE = RM ? (eb > 0 ? 1 : 0) : eio(eb);
+    const c = clamp((p - B) / (1 - B));
+
+    /* pointer lean, eased */
+    if (ptr && !RM) { ptrS.x = lerp(ptrS.x, ptr.nx, .08); ptrS.y = lerp(ptrS.y, ptr.ny, .08); }
+    const px = ptrS.x, py = ptrS.y;
+
+    /* beat a: the camera leans in. planes move at different rates */
+    if (!RM) {
+      pPix.style.transform = `translate3d(${(-px * 8).toFixed(2)}px,${(-py * 6).toFixed(2)}px,0) scale(${(1 + ea * .03).toFixed(4)})`;
+      pName.style.transform = `translate3d(${(-px * 16).toFixed(2)}px,${(-py * 8 - ea * vh * .03).toFixed(2)}px,0)`;
+      nmL.style.transform = `translate3d(${(-ea * vw * .16).toFixed(2)}px,0,0)`;
+      nmR.style.transform = `translate3d(${(ea * vw * .16).toFixed(2)}px,0,0)`;
+      pRig.style.transform = `translate3d(${(px * 10).toFixed(2)}px,${(py * 4).toFixed(2)}px,0) scale(${(1 + ea * .06).toFixed(4)})`;
+      pNear.style.transform = `translate3d(${(px * 26 - ea * 40).toFixed(2)}px,${(py * 16 - ea * vh * .12).toFixed(2)}px,0)`;
+      pNear.style.opacity = (1 - ea).toFixed(3);
+      lan.style.transform = `translate3d(${(px * 18).toFixed(2)}px,0,0)`;
+    }
+    intro.style.opacity = (1 - clamp(p / A) * .9).toFixed(3);
+
+    /* lanyard physics, settling upright before the window opens */
+    if (!RM) {
+      const wind = Math.sin(now / 1400) * .05;
+      if (!drag) { acc1 = -16 * t1 - 1.5 * w1 + wind; w1 += acc1 * dt; t1 += w1 * dt; } else acc1 = 0;
+      const acc2 = -34 * t2 - 2.6 * w2 - acc1 * .55; w2 += acc2 * dt; t2 += w2 * dt;
+    }
+    const k = 1 - ea;
+    lanStrap.style.transform = `rotate(${(t1 * k).toFixed(4)}rad)`;
+    lanBadge.style.transform = `rotate(${(t2 * k).toFixed(4)}rad)`;
+
+    /* pixel wallpaper: only while it can be seen */
+    if (p < B + .02) {
+      if (!RM && now - lastTwinkle > 140 && tiles.length) {
+        lastTwinkle = now; tiles[(Math.random() * tiles.length) | 0].f = 1; pixDirty = true;
+      }
+      if (!RM) {
+        for (const t of tiles) if (t.f > 0) { t.f = Math.max(0, t.f - dt * 1.1); pixDirty = true; }
+        for (const [key, v] of heat) { const nv = v - dt * 1.6; if (nv <= 0) heat.delete(key); else heat.set(key, nv); pixDirty = true; }
+      }
+      if (pixDirty) { drawPix(); pixDirty = false; }
+    }
+
+    /* beat b: the badge's printed window grows into the screen */
+    if (p > A) {
+      exe.classList.add('is-on');
+      const sr = st1.getBoundingClientRect(), wr = lanWin.getBoundingClientRect();
+      const R0 = { l: wr.left - sr.left, t: wr.top - sr.top, r: wr.right - sr.left, b: wr.bottom - sr.top };
+      const m = parseFloat(getComputedStyle(st1).getPropertyValue('--m')) || 14;
+      const R1 = { l: m, t: m, r: sr.width - m, b: sr.height - (barH + 22 + m) };
+      const e = ebE;
+      const L = lerp(R0.l, R1.l, e), T = lerp(R0.t, R1.t, e), Rr = lerp(R0.r, R1.r, e), Bb = lerp(R0.b, R1.b, e);
+      const W = sr.width, H = sr.height, bw = lerp(1.5, 3, e), rad = lerp(4, 16, e);
+      const th0 = (wr.height) * (47 / 264);
+      const s = lerp(th0 / 44, 1, e);
+      exeFrame.style.clipPath = `inset(${T.toFixed(2)}px ${(W - Rr).toFixed(2)}px ${(H - Bb).toFixed(2)}px ${L.toFixed(2)}px round ${rad.toFixed(2)}px)`;
+      exeBody.style.clipPath = `inset(${(T + bw).toFixed(2)}px ${(W - Rr + bw).toFixed(2)}px ${(H - Bb + bw).toFixed(2)}px ${(L + bw).toFixed(2)}px round ${Math.max(rad - bw, 0).toFixed(2)}px)`;
+      exeBarBg.style.transform = `translate3d(${(L + bw).toFixed(2)}px,${(T + bw).toFixed(2)}px,0) scale(${((Rr - L - 2 * bw) / W).toFixed(5)},${s.toFixed(5)})`;
+      exeTitle.style.transform = `translate3d(${(L + bw).toFixed(2)}px,${(T + bw).toFixed(2)}px,0) scale(${s.toFixed(5)})`;
+      exeBtns.style.transform = `translate3d(${(Rr - bw - btnsW * s).toFixed(2)}px,${(T + bw).toFixed(2)}px,0) scale(${s.toFixed(5)})`;
+      exeWhite.style.opacity = (1 - clamp(e * 2.4)).toFixed(3);
+      exe.style.opacity = RM ? eb.toFixed(3) : clamp(e * 14).toFixed(3);
+      exe.classList.toggle('is-open', e >= .999);
+
+      /* beat c: six objects drop into the window */
+      exeContent.style.opacity = RM ? (c > 0 ? 1 : 0) : sm(clamp(c / .08)).toFixed(3);
+      const pq = RM ? (c > 0 ? 1 : 0) : sm(clamp((c - .1) / .1));
+      pp.style.opacity = pq.toFixed(3); pp.style.transform = RM ? '' : `translate3d(0,${((1 - pq) * 18).toFixed(2)}px,0)`;
+      let landed = -1;
+      icos.forEach((b, i) => {
+        const q = RM ? (c > 0 ? 1 : 0) : clamp((c - (.06 + i * .11)) / .14);
+        const y = (1 - back(q)) * -vh * .55, rot = ROLES[i][4] + (1 - q) * (i % 2 ? 28 : -28);
+        b.style.opacity = clamp(q * 5).toFixed(3);
+        b.style.transform = RM ? `rotate(${ROLES[i][4]}deg)` : `translate3d(0,${y.toFixed(2)}px,0) rotate(${rot.toFixed(2)}deg)`;
+        b.style.visibility = q > 0 ? 'visible' : 'hidden';
+        if (q >= .85) landed = i;
+      });
+      /* while objects land, the card follows the newest one; a visitor's own pick is never overridden */
+      if (landed !== lastLanded) { lastLanded = landed; if (landed >= 0 && now - pinnedAt > 1500) select(landed); }
+    } else {
+      exe.classList.remove('is-on', 'is-open');
+    }
+  }
+
+  /* the closing dialog opens as its section arrives, settled before the pin */
+  const er = endSec.getBoundingClientRect();
+  if (er.top < vh * 1.1 && er.bottom > 0) {
+    const k = RM ? 1 : clamp(1 - er.top / (vh * .8)), e = sm(k);
+    dlgIn.style.transform = RM ? '' : `translate3d(0,${((1 - e) * 80).toFixed(2)}px,0) scale(${(.92 + .08 * e).toFixed(4)})`;
+    const h = RM ? 1 : clamp((k - .45) / .55), sp = RM ? 1 : clamp((k - .6) / .4);
+    let hx = 0, hy = 0, hr = 0;
+    if (!RM && h >= 1) {
+      /* a 9s loop: rest, walk left with little hops, rest, walk back */
+      const P = 9000, q = (now % P) / P, travel = dlgIn.offsetWidth * (vw < 760 ? .5 : .62);
+      const seg = q < .14 ? [0, 0] : q < .5 ? [1, (q - .14) / .36] : q < .64 ? [2, 0] : [3, (q - .64) / .36];
+      const m = seg[0] === 1 ? sm(seg[1]) : seg[0] === 2 ? 1 : seg[0] === 3 ? 1 - sm(seg[1]) : 0;
+      const moving = seg[0] === 1 || seg[0] === 3;
+      hx = -travel * m;
+      hy = moving ? -Math.abs(Math.sin(seg[1] * Math.PI * 5)) * 12 : 0;
+      hr = moving ? (seg[0] === 1 ? -1 : 1) * Math.sin(seg[1] * Math.PI) * 9 : 0;
+    }
+    dlgHi.style.transform = RM ? '' : `translate3d(${hx.toFixed(1)}px,${hy.toFixed(1)}px,0) scale(${(.3 + .7 * back(h)).toFixed(4)}) rotate(${((1 - h) * -50 + hr).toFixed(2)}deg)`;
+    dlgSp.style.transform = RM ? '' : `scale(${(.3 + .7 * back(sp)).toFixed(4)}) rotate(${((1 - sp) * 60).toFixed(2)}deg)`;
+  }
+
+  /* process rail: steps settle in as they arrive */
+  steps.forEach(s => { if (!s.classList.contains('in') && s.getBoundingClientRect().left < vw * .92) s.classList.add('in'); });
+
+  /* work */
+  drawWork();
+
+  /* track */
+  drawTrack();
+
+  /* taskbar */
+  tabState();
+
+  /* fluvow strip */
+  drawFx(now);
+
+  requestAnimationFrame(frame);
+}
+
+const endSec = $('#contact'), dlgIn = $('#dlgIn'), dlgHi = $('.dlg-hi'), dlgSp = $('.dlg-spark'), pp = $('#pp');
+/* ending: tiles twinkle on the 36px grid away from the window, and a short trail of tiles follows the cursor or a finger */
+const endSt = $('.end-st'), endFx = $('#endFx'), TWC = ['#B6FF3B', '#FF3DA5', '#7F98FF', '#B6FF3B'];
+const endTiles = () => {
+  endFx.querySelectorAll('.tw').forEach(t => t.parentNode.removeChild(t));
+  const w = endSt.clientWidth, h = endSt.clientHeight, cols = Math.floor(w / 36), rows = Math.floor(h / 36);
+  const d = dlgIn.getBoundingClientRect(), sr = endSt.getBoundingClientRect();
+  const f = $('.foot').getBoundingClientRect();
+  const boxes = [[d.left - sr.left - 40, d.top - sr.top - 70, d.right - sr.left + 40, d.bottom - sr.top + 30], [f.left - sr.left, f.top - sr.top - 30, f.right - sr.left, f.bottom - sr.top + 12]];
+  let n = 0;
+  for (let i = 1; i < 400 && n < (w < 760 ? 12 : 22); i++) {
+    const x = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1, y = ((Math.sin(i * 78.233) * 12345.678) % 1 + 1) % 1;
+    const cx = Math.floor(x * cols) * 36, cy = Math.floor(y * rows) * 36;
+    if (boxes.some(b => cx + 36 > b[0] && cx < b[2] && cy + 36 > b[1] && cy < b[3])) continue;
+    const t = document.createElement('i'); t.className = 'tw';
+    t.style.cssText = `left:${cx + 3}px;top:${cy + 3}px;--c:${TWC[n % 4]};animation-delay:${(-(i * 1.37) % 5).toFixed(2)}s`;
+    endFx.append(t); n++;
+  }
+};
+const trl = [], TRN = 18; let trlI = 0, trlCell = -1;
+if (!RM) {
+  for (let i = 0; i < TRN; i++) { const t = document.createElement('i'); t.className = 'trl'; endFx.append(t); trl.push(t); }
+  const trail = (x, y) => {
+    const r = endSt.getBoundingClientRect(), cx = Math.floor((x - r.left) / 36), cy = Math.floor((y - r.top) / 36), k = cy * 1000 + cx;
+    if (k === trlCell) return; trlCell = k;
+    const t = trl[trlI++ % TRN]; t.classList.remove('on'); void t.offsetWidth;
+    t.style.left = `${cx * 36 + 3}px`; t.style.top = `${cy * 36 + 3}px`; t.style.background = trlI % 5 ? 'var(--lime)' : 'var(--pink)'; t.classList.add('on');
+  };
+  endSt.addEventListener('pointermove', e => trail(e.clientX, e.clientY), { passive: true });
+  endSt.addEventListener('touchmove', e => { for (const t of e.changedTouches) trail(t.clientX, t.clientY); }, { passive: true });
+  endSt.addEventListener('touchstart', e => { for (const t of e.changedTouches) trail(t.clientX, t.clientY); }, { passive: true });
+}
+
+/* ---------------- process ---------------- */
+const steps = $$('.step');
+
+/* ---------------- journey: the route draws itself, Robin's head rides it ---------------- */
+const MS = [
+  ['Back then', 'Teaching English', 'Met students who knew the grammar but were scared to speak.'],
+  ['2023', 'Freelance designer and digital imaging artist', 'Posters, social media and photo editing for clients, one project at a time.'],
+  ['2024', 'Co-founder, Zafana Digital', 'An agency for design, copywriting and content.'],
+  ['Apr 2026', 'Co-founder, KataliSEO', 'An SEO platform for Indonesian businesses.'],
+  ['Oct 2026', 'Started Fluvow', 'A speaking buddy for Indonesians learning English.'],
+  ['Nov 2026', '45K+ views', 'On Fluvow content in its first few weeks.'],
+  ['Now', 'Building Fluvow and scaling Zafana Digital', 'Growing the product and the agency at the same time.']
+];
+$('#ms').innerHTML = MS.map(m => `<li><span>${m[0]}</span><div><b>${m[1]}</b>${m[2]}</div></li>`).join('');
+const svg = $('#trksvg'), jal = $('#journey');
+const D = 'M80 600 C 80 420, 260 470, 300 330 S 220 110, 420 90 S 640 210, 600 330 S 520 560, 720 580 S 960 470, 920 300 S 780 60, 900 60';
+svg.innerHTML = `<path d="${D}" fill="none" stroke="#D9DFF1" stroke-width="40" stroke-linecap="round"/><path d="${D}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 12"/><path id="tp" d="${D}" fill="none" stroke="#1F4BFF" stroke-width="10" stroke-linecap="round"/><g id="tdots"></g><g id="car"><image href="assets/head-journey.webp" x="-56" y="-70" width="112" height="140" style="filter:drop-shadow(0 8px 8px rgba(14,24,90,.3))"/></g>`;
+const tp = $('#tp'), TL = tp.getTotalLength(); tp.style.strokeDasharray = TL; tp.style.strokeDashoffset = TL;
+const at = MS.map((_, i) => i / (MS.length - 1) * .98 + .01);
+$('#tdots').innerHTML = at.map(f => { const q = tp.getPointAtLength(f * TL); return `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="11" fill="#fff" stroke="#0B0F2E" stroke-width="4"/>`; }).join('');
+const tdots = $$('#tdots circle'), car = $('#car'), msl = $$('#ms li');
+let lastTp = -1;
+function drawTrack() {
+  const r = jal.getBoundingClientRect();
+  if (r.bottom < -100 || r.top > vh + 100) return;
+  const t = RM ? 1 : clamp((vh * .78 - r.top) / (r.height * .78));
+  if (Math.abs(t - lastTp) < .0005) return; lastTp = t;
+  tp.style.strokeDashoffset = (TL * (1 - t)).toFixed(1);
+  const q = tp.getPointAtLength(t * TL); car.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);
+  at.forEach((f, i) => { const on = t >= f - .005; tdots[i].setAttribute('fill', on ? '#1F4BFF' : '#fff'); msl[i].classList.toggle('lit', on); msl[i].classList.toggle('now', on && (i === at.length - 1 || t < at[i + 1] - .005)); });
+}
+
+/* ---------------- taskbar ---------------- */
+const tabs = $$('.task-tabs a'), tabMap = {}; tabs.forEach(a => tabMap[a.dataset.t] = a);
+const secs = ['fluvow', 'work', 'process', 'journey', 'contact'].map(id => $('#' + id));
+let curTab = '';
+function tabState() {
+  let id = 'top';
+  if (scrollY >= a1Top + B * (a1H - vh) - 2) id = 'exe';
+  for (const s of secs) if (s.getBoundingClientRect().top < vh * .5) id = s.id;
+  if (id === curTab) return; curTab = id;
+  tabs.forEach(a => a.removeAttribute('aria-current'));
+  const a = tabMap[id];
+  if (a) { a.setAttribute('aria-current', 'true'); const bar = a.parentElement; bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); }
+}
+$('.task-tabs a[data-t="exe"]').addEventListener('click', e => { e.preventDefault(); openExe(e.detail === 0); });
+
+/* ---------------- fluvow: the app's real screens ride through one phone ---------------- */
+const FX = [
+  ['home', 'Home', ['21 days', 'A plan built around your interview date'], ['10 min', 'A day is enough to keep going']],
+  ['topics', 'Topics', ['A1 to C1', 'Every level has its own topics'], ['Real life', 'Internships, money talk, group projects']],
+  ['words', 'Vocabulary', ['Hear it', 'Audio for every word and example'], ['My words', 'Save the words you actually need']],
+  ['card', 'Speaking Card', ['1 min', 'One speaking card at a time'], ['Starters', '“I’m currently…” gets you talking']],
+  ['record', 'Recording', ['Live', 'Target words tick off as you say them'], ['Shy?', 'Type or whisper instead']],
+  ['dice', 'Dice Story', ['5 pics', 'One story, in any order'], ['Stuck?', 'An opening line is ready']],
+  ['result', 'Feedback', ['1 fix', 'One thing to work on, not twenty'], ['Accent OK', 'Your accent never lowers your score']],
+  ['games', 'Games', ['Games', 'Don’t Say It, The Interpreter and more'], ['Break', 'Practice that feels like a break']],
+  ['duel', 'Duel', ['Duel', 'The same challenge for both of you'], ['Invite', 'Send a challenge on WhatsApp']],
+  ['roleplay', 'Role Play', ['Role play', 'A mock HR interview, eight questions'], ['+ more', 'Scholarships, presentations, tourists']]
+];
+const FN = FX.length, fx = $('#fx'), fxStrip = $('#fxStrip'), fxIn = $('#fxIn'), fxName = $('#fxName'), fxPlay = $('#fxPlay'), fxScr = $('.fx-scr');
+const fxChips = [$('#fxA'), $('#fxB')];
+const fxImg = k => `<img src="assets/flu/${k}.webp" alt="" width="585" height="1332" loading="lazy" decoding="async">`;
+fxStrip.innerHTML = FX.map(s => `<div class="fx-c">${fxImg(s[0])}</div>`).join('');
+fxIn.innerHTML = FX.map(s => fxImg(s[0])).join('');
+const fxCards = [...fxStrip.children], fxImgs = [...fxIn.children];
+let fxPos = 0, fxFrom = 0, fxTo = 0, fxT0 = 0, fxDur = 1, fxIdx = 0, fxAuto = !RM, fxFast = !RM, fxAt = 0, fxPitch = 200, fxK = 1.45, fxOn = false;
+const fxWrap = d => ((d % FN) + FN * 1.5) % FN - FN / 2;          /* distance to the phone, folded into [-N/2, N/2) */
+const fxEase = t => t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+const fxMeasure = () => { const w = fxCards[0].offsetWidth; fxPitch = w * 1.13; fxK = fxScr.offsetWidth / Math.max(w, 1); };
+const fxSet = (i, anim) => {
+  const s = FX[i]; fxName.textContent = s[1];
+  fxChips.forEach((el, j) => {
+    const c = s[2 + j], put = () => { el.children[0].textContent = c[0]; el.children[1].textContent = c[1]; };
+    el.getAnimations().forEach(a => a.cancel());
+    if (!anim || RM || !el.animate) return put();
+    const sp = fxFast ? .7 : 1;
+    const out = el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(10px) scale(.72)' }], { duration: 190 * sp, delay: j * 70 * sp, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    out.onfinish = () => {
+      put();
+      el.animate([{ opacity: 0, transform: `translateY(16px) scale(.6) rotate(${j ? 9 : -9}deg)` }, { opacity: 1, transform: 'none' }], { duration: 560 * sp, delay: 170 * sp, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
+      out.cancel();
+    };
+  });
+};
+const fxGo = (to, now = performance.now()) => {
+  fxFrom = fxPos; fxTo = to; fxT0 = now; fxDur = RM ? 1 : fxFast ? 520 : 860; fxAt = now + fxDur + (fxFast ? 1100 : 2300);
+  const i = ((Math.round(to) % FN) + FN) % FN; if (i !== fxIdx) { fxIdx = i; fxSet(i, true); }
+};
+/* it runs brisk like a showreel; the first press, tap or swipe settles it to the normal pace */
+const fxSlow = () => { fxFast = false; };
+const fxStep = d => { fxSlow(); fxGo(Math.round(fxTo) + d); };
+$('#fxPrev').addEventListener('click', () => fxStep(-1));
+$('#fxNext').addEventListener('click', () => fxStep(1));
+const fxMode = () => {
+  fxPlay.setAttribute('aria-pressed', String(!fxAuto));
+  fxPlay.setAttribute('aria-label', fxAuto ? 'Pause the slideshow' : 'Play the slideshow');
+  fxName.setAttribute('aria-live', fxAuto ? 'off' : 'polite');
+};
+fxPlay.addEventListener('click', () => { fxSlow(); fxAuto = !fxAuto; fxMode(); fxAt = performance.now() + 900; });
+fxMode();
+fxCards.forEach((c, i) => c.addEventListener('click', () => { fxSlow(); const d = Math.round(fxWrap(i - fxTo)); if (d) fxGo(Math.round(fxTo) + d); }));
+/* swipe on touch screens */
+let fxX = null;
+fx.addEventListener('pointerdown', e => { fxX = e.clientX; });
+fx.addEventListener('pointerup', e => { if (fxX !== null && Math.abs(e.clientX - fxX) > 40) fxStep(e.clientX < fxX ? 1 : -1); fxX = null; });
+fx.addEventListener('pointercancel', () => { fxX = null; });
+function drawFx(now) {
+  const r = fx.getBoundingClientRect(), on = r.bottom > -60 && r.top < vh + 60;
+  if (!on) { fxOn = false; return; }
+  if (!fxOn) { fxOn = true; fxAt = Math.max(fxAt, now + 1400); }
+  if (fxAuto && now >= fxAt && now - fxT0 >= fxDur) fxGo(Math.round(fxTo) + 1, now);
+  const t = clamp((now - fxT0) / fxDur);
+  fxPos = lerp(fxFrom, fxTo, RM ? 1 : fxEase(t));
+  for (let i = 0; i < FN; i++) {
+    const d = fxWrap(i - fxPos);
+    fxCards[i].style.transform = `translate3d(${(d * fxPitch).toFixed(1)}px,0,0)`;
+    const im = fxImgs[i], show = Math.abs(d) < 1.05;
+    im.style.visibility = show ? 'visible' : 'hidden';
+    if (show) im.style.transform = `translate3d(${(d * fxPitch * fxK).toFixed(1)}px,0,0)`;
+  }
+}
+
+/* ---------------- work: the folder opens, then the camera dives through it ---------------- */
+const wk = $('#work'), wkIn = $('#wkIn'), fd = $('#fd'), fdFront = $('#fdFront'), fdPP = $$('.fd-pp'), wkBar = $('#wkBar');
+const pls = $$('.wk-pl'), wkTabs = $$('#wkTabs button'), wkRings = $('#wkRings');
+/* camera depth against scroll: the intro holds, the dive brings folder 1 in, then each folder holds and hands over */
+const KN = [[0, -1.25], [.3, -1.25], [1.3, 0], [1.8, 0], [2.5, 1], [3, 1], [3.7, 2], [4.2, 2], [4.9, 3], [5.4, 3], [6.1, 4], [6.7, 4]];
+const UEND = KN[KN.length - 1][0];
+const camAt = u => { for (let i = 1; i < KN.length; i++) if (u <= KN[i][0]) { const a = KN[i - 1], b = KN[i]; return lerp(a[1], b[1], sm(clamp((u - a[0]) / (b[0] - a[0])))); } return KN[KN.length - 1][1]; };
+const holdU = i => (KN[2 + 2 * i][0] + KN[3 + 2 * i][0]) / 2;
+const RZ = Array.from({ length: 15 }, (_, j) => -1 + j * .5);
+wkRings.innerHTML = RZ.map(() => '<div class="wk-ring"></div>').join('');
+const rings = [...wkRings.children];
+let wkTop = 0, wkH = 1, wkCur = -2, wkWas = false;
+const wkU = () => clamp((scrollY - wkTop) / Math.max(wkH - vh, 1)) * UEND;
+const jumpTo = i => scrollTo({ top: wkTop + holdU(i) / UEND * (wkH - vh), behavior: RM ? 'auto' : 'smooth' });
+wkTabs.forEach((b, i) => b.addEventListener('click', () => jumpTo(i)));
+/* keyboard: focusing a piece in another folder flies the camera there */
+pls.forEach((pl, i) => pl.addEventListener('focusin', () => { if (!pl.classList.contains('is-live')) jumpTo(i); }));
+const loadPl = pl => {
+  if (pl.dataset.ld) return; pl.dataset.ld = 1;
+  pl.querySelectorAll('[data-src]').forEach(el => { el.src = el.dataset.src; el.removeAttribute('data-src'); });
+  pl.querySelectorAll('video[data-poster]').forEach(el => { el.poster = el.dataset.poster; el.removeAttribute('data-poster'); });
+};
+const vis = d => d <= 0 ? 1 - sm(clamp(-d / .5)) : d < 1 ? lerp(1, .1, sm(clamp(d / .85))) : .1 * clamp(2.2 - d);
+function drawWork() {
+  const r = wk.getBoundingClientRect(), on = r.bottom > -40 && r.top < vh + 40;
+  if (!on) { if (wkWas) { pls.forEach(pl => pl.querySelectorAll('video').forEach(v => v.pause())); wkWas = false; } return; }
+  wkWas = true;
+  const u = wkU();
+  let cam = camAt(u), idx = -1;
+  if (RM) { idx = u < .8 ? -1 : 0; for (let i = 1; i < pls.length; i++) if (u > (holdU(i - 1) + holdU(i)) / 2) idx = i; }
+  else idx = cam < -.5 ? -1 : Math.round(clamp(cam, 0, pls.length - 1));
+
+  /* intro: the folder opens, then the camera dives into it */
+  const f = RM ? 0 : sm(clamp((u - .3) / .38)), g = RM ? 0 : clamp((u - .5) / .8);
+  const introOut = RM ? (u < .8 ? 0 : 1) : sm(clamp((u - .28) / .4));
+  wkIn.style.opacity = (1 - introOut).toFixed(3);
+  wkIn.style.transform = RM ? '' : `translate3d(0,${(-introOut * 60).toFixed(1)}px,0)`;
+  wkIn.style.visibility = introOut >= .999 ? 'hidden' : 'visible';
+  fdFront.style.transform = `rotateX(${(-62 * f).toFixed(2)}deg)`;
+  fdPP.forEach((p, i) => p.style.transform = `translate3d(0,${(-f * (18 + i * 8)).toFixed(1)}%,0)`);
+  const fo = RM ? (u < .8 ? 1 : 0) : 1 - sm(clamp((g - .45) / .35));
+  fd.style.transform = RM ? '' : `scale(${(1 + Math.pow(g, 2.3) * 15).toFixed(4)})`;
+  fd.style.opacity = fo.toFixed(3);
+  fd.style.visibility = fo <= .002 ? 'hidden' : 'visible';
+
+  /* the explorer strip arrives with the first folder */
+  const bo = RM ? (idx >= 0 ? 1 : 0) : sm(clamp((u - 1) / .3));
+  wkBar.style.opacity = bo.toFixed(3); wkBar.style.visibility = bo > .01 ? 'visible' : 'hidden';
+
+  /* tunnel frames */
+  const ro = RM ? 0 : sm(clamp((u - .5) / .6));
+  rings.forEach((el, j) => {
+    const d = RZ[j] - cam, o = ro * .5 * clamp(1 - d / 3.2) * (d < 0 ? 1 - clamp(-d / .45) : 1);
+    if (o < .005 || d > 3.2) { el.style.opacity = 0; return; }
+    el.style.opacity = o.toFixed(3); el.style.transform = `scale(${(1 / Math.max(1 + .9 * d, .05)).toFixed(4)})`;
+  });
+
+  /* the folders */
+  pls.forEach((pl, i) => {
+    const d = i - cam;
+    /* nothing waits behind the closed folder: the first folder only shows once the dive starts */
+    const o = RM ? (i === idx ? 1 : 0) : vis(d) * sm(clamp((u - .55) / .5)), s = RM ? 1 : 1 / Math.max(1 + .9 * d, .05);
+    const shown = o > .004;
+    pl.style.visibility = shown ? 'visible' : 'hidden';
+    if (shown) { pl.style.opacity = o.toFixed(3); pl.style.transform = RM ? '' : `scale(${s.toFixed(4)})`; }
+    const live = RM ? i === idx : Math.abs(d) < .2;
+    if (live !== pl.classList.contains('is-live')) pl.classList.toggle('is-live', live);
+    if (Math.abs(d) < 1.7 || (RM && Math.abs(i - idx) <= 1)) loadPl(pl);
+    pl.querySelectorAll('video').forEach(v => {
+      if (live && !RM) { if (v.paused && v.src) v.play().catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+  });
+
+  if (idx !== wkCur) {
+    wkCur = idx;
+    wkTabs.forEach((b, i) => i === idx ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    const a = wkTabs[idx]; if (a) { const bar = a.parentElement; bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: RM ? 'auto' : 'smooth' }); }
+  }
+}
+
+/* ---------------- the viewer ---------------- */
+const vwr = $('#vw'), vwT = $('#vwT'), vwB = $('#vwB'), vwC = $('#vwC'), vwL = $('#vwL');
+const openPiece = fig => {
+  const k = fig.dataset.kind, src = fig.dataset.full;
+  vwT.textContent = fig.dataset.t; vwC.textContent = fig.dataset.c;
+  if (fig.dataset.href) { vwL.href = fig.dataset.href; vwL.textContent = 'Open ' + fig.dataset.href.replace(/^https?:\/\//, '').replace(/\/$/, ''); vwL.hidden = false; } else vwL.hidden = true;
+  vwB.innerHTML = '';
+  if (k === 'video') {
+    const v = document.createElement('video');
+    Object.assign(v, { src, poster: fig.dataset.poster, controls: true, playsInline: true, autoplay: true, preload: 'auto' });
+    vwB.append(v);
+  } else if (k === 'img' || k === 'tall') {
+    const im = new Image(); im.src = src; im.alt = fig.querySelector('img').alt; im.className = k === 'tall' ? 'tall' : 'fit';
+    vwB.append(im);
+  } else if (k === 'doc') {
+    vwB.append(fig.querySelector('.sd').cloneNode(true));
+  } else {
+    const ph = document.createElement('div'); ph.className = 'vw-ph';
+    const im = new Image(); im.src = src; im.alt = fig.querySelector('img').alt; ph.append(im);
+    vwB.append(ph);
+  }
+  vwB.scrollTop = 0;
+  vwr.showModal();
+};
+$$('.wp-open').forEach(b => b.addEventListener('click', () => openPiece(b.closest('.wp'))));
+$('#vwX').addEventListener('click', () => vwr.close());
+vwr.addEventListener('click', e => { if (e.target === vwr) vwr.close(); });
+vwr.addEventListener('close', () => { vwB.querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); }); vwB.innerHTML = ''; });
+
+/* CREATOR.EXE: "See the work" goes to the folder of the picked role (digital marketing lives in Content) */
+$('#exeGo').addEventListener('click', e => { e.preventDefault(); jumpTo([0, 1, 2, 1, 3, 4][Math.max(sel, 0)]); });
+
+/* ---------------- boot ---------------- */
+const boot = () => { measure(); fxMeasure(); endTiles(); pixDirty = true; };
+addEventListener('resize', () => requestAnimationFrame(boot));
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(boot));
+boot();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

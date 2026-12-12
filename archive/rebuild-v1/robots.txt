@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robin-ahmad.netlify.app/sitemap.xml

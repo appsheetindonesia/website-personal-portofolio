@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Robin Ahmad — creative builder and founder, Semarang. Six disciplines, one operator.">
+  <rect width="1200" height="630" fill="#0B0B0C"/>
+  <g fill="#F2F1ED" opacity=".28">
+    <g id="dots"></g>
+  </g>
+  <g stroke="#F2F1ED" stroke-opacity=".14">
+    <path d="M0 112h1200M0 560h1200"/>
+  </g>
+  <text x="64" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="4" fill="#A3A29D">PORTFOLIO · 2026</text>
+  <text x="1136" y="80" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="4" fill="#A3A29D">SEMARANG, ID</text>
+
+  <text x="60" y="270" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="900" font-size="132" letter-spacing="-7" fill="#F2F1ED">Robin Ahmad</text>
+  <text x="60" y="360" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="900" font-size="132" letter-spacing="-7" fill="#D9FF57">six roles.</text>
+
+  <text x="64" y="432" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" fill="#A3A29D">Video · 3D · Content · Design · Writing · Web apps</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3" fill="#F2F1ED">
+    <text x="64" y="510">ONE OPERATOR</text>
+    <text x="64" y="540" fill="#A3A29D">IDEA → SCRIPT → VISUALS → SHIP</text>
+  </g>
+
+  <g transform="translate(880,300)">
+    <circle cx="0" cy="0" r="112" fill="none" stroke="#F2F1ED" stroke-opacity=".16"/>
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#F2F1ED" stroke-opacity=".16"/>
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#F2F1ED" stroke-opacity=".16"/>
+    <circle cx="78" cy="-78" r="9" fill="#D9FF57"/>
+    <circle cx="-44" cy="38" r="6" fill="#D9FF57"/>
+    <circle cx="30" cy="74" r="4" fill="#F2F1ED" opacity=".6"/>
+  </g>
+</svg>

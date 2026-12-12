@@ -1,0 +1,26 @@
+feature,area,priority,original,clone,notes
+Besar nama + satu kalimat posisi di layar pertama,hero,must,yes,yes,"clone: H1 3 baris + lede, CTA terlihat di 1440 dan 390 tanpa scroll"
+Enam peran kreatif yang bisa dipilih,roles,must,yes,yes,"clone: tablist WAI-ARIA, panel bukti per peran, arrow keys; original: tersembunyi di dalam jendela creator.exe"
+Bukti per peran (alat + contoh nyata),roles,must,no,yes,"clone menambah yang original tidak punya: 3 alat, 1 proof, tautan ke indeks kerja"
+Indeks kerja lintas disiplin,work,must,yes,yes,"clone: 16 baris dengan nomor, peran, hasil, tahun"
+Penyaring kerja per disiplin,work,should,no,yes,"original: kategori sebagai blok terpisah, tanpa filter"
+Thumbnail / poster per karya,work,must,yes,no,"clone V1 sengaja tanpa gambar; butuh aset asli + izin"
+Pemutar video dengan lightbox,work,must,yes,no,"original: 5 video, 0 takar teks; clone menunda sampai ada berkas bertakar"
+Studi kasus produk (Fluvow),case study,should,no,yes,"clone: panel + dialog native, satu metrik hasil"
+Blok proses enam langkah,process,should,yes,yes,"original: 6 langkah + my edge; clone menulis ulang salinan"
+Garis waktu karier bertanggal,journey,should,yes,yes,"original: 6 kota sebagai stage; clone: 6 entri tanggal nyata"
+Kontak langsung (mailto / salin),contact,must,no,yes,"original hanya LinkedIn; clone: mailto + copy dengan fallback seleksi"
+Navigasi bagian dengan penanda aktif,navigation,should,yes,yes,"clone: aria-current via IntersectionObserver"
+Pratinjau tautan sosial (OG + Twitter),metadata,must,no,yes,"original tidak punya canonical/OG/JSON-LD"
+Terbaca tanpa JavaScript,resilience,must,no,yes,"clone: 6 peran + 16 proyek tetap tampil; original bergantung 62 KB JS"
+Keyboard penuh + skip-link,accessibility,must,no,yes,"original tanpa skip-link, 5 section scroll-jack"
+Hormati prefers-reduced-motion,accessibility,must,yes,yes,"original punya 2 blok, tapi struktur tetap bergantung scroll progress"
+Tata letak benar di 4 lebar,responsive,must,partial,yes,"original: 1 breakpoint (860px)"
+Font web eksternal,performance,must,yes,no,"clone: 0 permintaan font; original: 3 family, 1 tak termuat"
+Animasi scroll-driven yang di-pin,art direction,could,yes,no,"62 KB JS bespoke; biaya perawatan > nilai; diganti halftone canvas"
+Kanvas halftone dekoratif,art direction,could,no,yes,
+Metadata terstruktur Person,seo,should,no,yes,
+robots.txt + sitemap.xml,seo,must,404,yes,
+Aset foto/3D milik pemilik,content,skip,yes,skip,"aset pribadi Robin; tidak boleh disalin, harus disediakan pemilik"
+Logo & wordmark,content,skip,yes,skip,"merek; clone memakai monogram RA sendiri"
+Mekanik tema LAN-party / jendela Photoshop,art direction,skip,yes,skip,"karya visual khas; meniru = menyalin, bukan clone"

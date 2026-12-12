@@ -1,0 +1,29 @@
+feature,area,priority,original,clone,notes
+Name and one-line position above the fold,hero,must,yes,yes,"v2: H1 ROBIN AHMAD in blue display over a pixel canvas; clone: 3-line display + lede"
+Face and desk photograph in the hero,hero,must,yes,skip,"owner's photo; cannot be cloned, and it is why the payload never shrinks"
+Floating dock navigation,navigation,must,yes,no,"v2: pill dock with 7 items; clone: static top bar with anchor links"
+Six roles inside a Photoshop window,roles,must,yes,yes,"v2: JS-built hotspots + properties panel; clone: WAI-ARIA tablist, same six roles, no window chrome"
+Role detail per discipline (body + tags),roles,must,yes,yes,
+Per-role evidence link into the work,roles,should,no,yes,"clone adds a filter jump; v2 has no path from role to work"
+Five work folders with tabs,work,must,yes,yes,"v2: data-j=0..4; clone: filter chips + 16 rows"
+Open a work item full size,work,must,yes,no,"v2: native dialog with video; clone: no media library to show"
+Video with sound in a lightbox,work,should,yes,no,"v2: 5 videos, 0 captions; clone defers until captioned files exist"
+Thumbnail per project,work,must,yes,no,"clone is typographic by design; needs owner-supplied assets"
+Fluvow product pitch with app screens,case study,must,yes,yes,"v2: autoplaying phone carousel; clone: still panel + dialog"
+Autoplaying carousel with pause control,case study,could,yes,no,"clone deliberately has no autoplay"
+Six-step process with a personal edge,process,should,yes,yes,
+Career timeline with dates,journey,should,yes,yes,"v2 unpinned this section; clone never pinned it"
+SVG route drawing for the timeline,journey,could,yes,no,
+Contact CTA in a window frame,contact,must,yes,yes,"clone uses a plain section"
+Direct email contact (mailto or copy),contact,must,no,yes,"v2 has 0 mailto; clone has mailto + copy with selection fallback"
+Social preview card (OG + Twitter),metadata,must,no,yes,"v2 has none; clone ships og.png 1200x630 + twitter:card"
+Structured data (Person JSON-LD),metadata,should,no,yes,
+robots.txt and sitemap.xml,crawl,must,soft-404,yes,"v2 returns the homepage for both"
+Skip-link and visible focus,accessibility,must,no,yes,
+Readable with JavaScript disabled,resilience,must,no,yes,"v2 builds role hotspots in JS; clone ships all six as markup"
+Captions on every video,accessibility,must,no,skip,"clone ships no video; adding any requires a track file"
+Four tested layout widths,responsive,must,partial,yes,"v2: 1160/860/760 only, all max-width, 9 overflow offenders at 390"
+Zero third-party requests,performance,must,no,yes,"v2 loads 3 Google font families; clone loads none"
+Pinned scroll choreography,art direction,could,yes,no,"61% of v2's 17,198px page is pinned; not worth the maintenance"
+Photoshop window / .exe stagecraft,art direction,skip,yes,skip,"brand-defining craft; copying the form is copying, not cloning"
+Owner's 3D renders and character models,content,skip,yes,skip,"personal work product"

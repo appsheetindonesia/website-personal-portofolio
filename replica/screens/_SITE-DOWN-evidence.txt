@@ -1,0 +1,22 @@
+HTTP/1.1 503 Service Unavailable
+Date: 2026-12-11
+URL: https://robin-ahmad.netlify.app/
+Server: Netlify
+
+{"error":"usage_exceeded","message":"Usage exceeded","request_id":"01M9JM9QR46KP2D6GMGKD9GH1H"}
+
+All assets return the same:
+  scrollcraft.css               503
+  assets/robin-desk.webp        503
+
+Wayback Machine: no snapshots (availability API returns empty; CDX returns []).
+
+Evidence captured while the site was live earlier the same day:
+- HTML 154,130 bytes; scrollcraft.js 62,176; scrollcraft.css 19,769
+- 64 asset URLs, 13.69 MB total
+- 5 <video>, 0 <track>
+- 5 pinned scroll sections (data-sc-act=pin|pan|flow)
+- 3 Google font families; --sc-font-display declared "Instrument Sans", never imported
+- no canonical, no og:*, no twitter:*, no JSON-LD
+- robots.txt 404, sitemap.xml 404
+- 1 media query: max-width:860px
